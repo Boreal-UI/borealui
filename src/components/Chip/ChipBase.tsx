@@ -4,51 +4,48 @@ import { usePortalHost } from "../../hooks/usePortalHost";
 import { ChipBaseProps } from "./Chip.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const ChipBase: React.FC<ChipBaseProps> = ({
-  id,
-  message,
-  visible,
-  onClose,
-  icon: Icon,
-  iconDecorative = true,
-  iconAriaLabel,
-  size = getDefaultSize(),
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  state,
-  placement = "topCenter",
-  usePortal = true,
-  className,
-  autoClose = true,
-  duration = 3000,
-  closeIcon: CloseIcon,
-  IconButtonComponent,
-  classMap,
-  stackIndex,
-  role = "alert",
-  closeButtonAriaLabel = "Close notification",
-  messageId,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-live": ariaLive,
-  "aria-atomic": ariaAtomic,
-  "aria-relevant": ariaRelevant,
-  "aria-hidden": ariaHidden,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "chip",
-  ...rest
-}) => {
+const ChipBase: React.FC<ChipBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    id,
+    message,
+    visible,
+    onClose,
+    icon: Icon,
+    iconDecorative = true,
+    iconAriaLabel,
+    size = styleConfig.defaultSize,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    state,
+    placement = "topCenter",
+    usePortal = true,
+    className,
+    autoClose = true,
+    duration = 3000,
+    closeIcon: CloseIcon,
+    IconButtonComponent,
+    classMap,
+    stackIndex,
+    role = "alert",
+    closeButtonAriaLabel = "Close notification",
+    messageId,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-live": ariaLive,
+    "aria-atomic": ariaAtomic,
+    "aria-relevant": ariaRelevant,
+    "aria-hidden": ariaHidden,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "chip",
+    ...rest
+  } = props;
   const [closing, setClosing] = useState(false);
   const portalEl = usePortalHost("widget-portal", usePortal && (visible || closing));
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -110,7 +107,7 @@ const ChipBase: React.FC<ChipBaseProps> = ({
     classMap[size],
     classMap[placement],
     (variant === "glass" || variant === "glassOutline") && classMap.glass,
-    getShadowClassName(classMap, theme, shadow),
+    getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
     rounding && classMap[`round${capitalize(rounding)}`],
     closing && classMap.fadeout,
     usePortal && classMap.fixed,

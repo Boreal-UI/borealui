@@ -15,12 +15,8 @@ import { combineClassNames } from "../../utils/classNames";
 import { sanitizeNavigationHref } from "../../utils/navigationSecurity";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const normalizeItem = (
   item: ValidationSummaryItem | string,
@@ -32,7 +28,11 @@ const ValidationSummaryBase = forwardRef<
   ValidationSummaryBaseProps
 >(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       children,
       items = [],
       label,
@@ -51,10 +51,10 @@ const ValidationSummaryBase = forwardRef<
       emptyMessage,
       listLabel = "Validation issues",
       onItemClick,
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       disabled = false,
       loading = false,
@@ -75,9 +75,7 @@ const ValidationSummaryBase = forwardRef<
       "data-testid": dataTestId,
       testId = dataTestId ?? "validation-summary",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const generatedId = useId();
     const rootRef = useRef<HTMLDivElement>(null);
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
@@ -143,7 +141,7 @@ const ValidationSummaryBase = forwardRef<
           disabled && classMap.disabled,
           loading && classMap.loading,
           !hasItems && classMap.empty,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -158,7 +156,8 @@ const ValidationSummaryBase = forwardRef<
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     if (!shouldRender) return null;

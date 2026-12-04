@@ -10,26 +10,25 @@ import type { CheckBoxBaseProps } from "./CheckBox.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const CheckBoxBase = forwardRef<HTMLInputElement, CheckBoxBaseProps>(
   (
-    {
+    componentProps,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       checked,
       onChange,
       indeterminate = false,
-      theme = getDefaultTheme(),
-      rounding = getDefaultRounding(),
-      size = getDefaultSize(),
+      theme = styleConfig.defaultTheme,
+      rounding = styleConfig.defaultRounding,
+      size = styleConfig.defaultSize,
       shadow,
       state,
-      variant = getDefaultVariant(),
+      variant = styleConfig.defaultVariant,
       disabled = false,
       required = false,
       invalid = false,
@@ -53,9 +52,7 @@ const CheckBoxBase = forwardRef<HTMLInputElement, CheckBoxBaseProps>(
       testId = dataTestId ?? "checkbox",
       classMap,
       ...props
-    },
-    ref,
-  ) => {
+    } = componentProps;
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const internalId = useId();
     const checkboxId = id || internalId;
@@ -81,7 +78,7 @@ const CheckBoxBase = forwardRef<HTMLInputElement, CheckBoxBaseProps>(
           state && classMap[state],
           classMap[resolvedLabelPosition],
           classMap[size],
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           disabled && classMap.disabled,
           invalid && classMap.invalid,
@@ -100,7 +97,8 @@ const CheckBoxBase = forwardRef<HTMLInputElement, CheckBoxBaseProps>(
         invalid,
         variant,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const resolvedAriaLabelledBy =

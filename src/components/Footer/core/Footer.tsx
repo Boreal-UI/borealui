@@ -5,6 +5,7 @@ import { FooterProps } from "../Footer.types";
 import IconButton from "../../IconButton/core/IconButton";
 import ThemeSelect from "../../Select/ThemeSelect/core/ThemeSelect";
 import "./Footer.scss";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const classes = {
   footer: "footer",
@@ -66,7 +67,10 @@ const classes = {
 const Footer: React.FC<FooterProps> = (props) => {
   return (
     <FooterBase
-      {...props}
+      {...useBorealStyleProps(props, {
+        "theme": "defaultTheme",
+        "variant": "defaultVariant"
+      })}
       IconButton={IconButton}
       ThemeSelect={ThemeSelect}
       classMap={expandClassMap(classes)}

@@ -3,25 +3,25 @@ import { BaseRadioButtonProps } from "./RadioButton.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const BaseRadioButton = forwardRef<HTMLInputElement, BaseRadioButtonProps>(
   (
-    {
+    componentProps,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       label,
       labelPosition = "left",
       value,
       checked,
       onChange,
       name,
-      theme = getDefaultTheme(),
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      theme = styleConfig.defaultTheme,
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       state,
       disabled = false,
@@ -37,9 +37,7 @@ const BaseRadioButton = forwardRef<HTMLInputElement, BaseRadioButtonProps>(
       "aria-required": ariaRequired,
       required,
       ...props
-    },
-    ref,
-  ) => {
+    } = componentProps;
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const uid = useId();
     const inputId = id ?? `${testId}-input-${uid}`;
@@ -71,10 +69,10 @@ const BaseRadioButton = forwardRef<HTMLInputElement, BaseRadioButtonProps>(
           classMap.circle,
           (variant === "glass" || variant === "glassOutline") &&
             classMap.glassCircle,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
         ),
-      [classMap, theme, variant, rounding, shadow],
+      [classMap, theme, variant, rounding, shadow, styleConfig.defaultShadow],
     );
 
     const resolvedAriaLabelledBy =

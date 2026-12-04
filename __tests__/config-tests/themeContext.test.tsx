@@ -26,6 +26,7 @@ jest.mock("../../src/styles/Themes", () => ({
 }));
 
 jest.mock("../../src/config/boreal-style-config", () => ({
+  ...jest.requireActual("../../src/config/boreal-style-config"),
   getDefaultColorSchemeName: jest.fn(),
   getDefaultVariant: jest.fn(() => "solid"),
   getDefaultRounding: jest.fn(() => "medium"),

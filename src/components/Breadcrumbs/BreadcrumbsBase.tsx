@@ -4,39 +4,36 @@ import BreadcrumbsStructuredData from "./BreadcrumbsStructuredData";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { mergeSafeRel, sanitizeNavigationHref } from "../../utils/navigationSecurity";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 export const ELLIPSIS_LABEL = "…";
 const DISCLOSURE = { label: ELLIPSIS_LABEL };
 
-export const BreadcrumbsBase: React.FC<BreadcrumbsBaseProps> = ({
-  items,
-  "aria-label": ariaLabel = "Breadcrumbs",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  theme = getDefaultTheme(),
-  rounding = getDefaultRounding(),
-  shadow,
-  state,
-  separator,
-  classMap,
-  disabled = false,
-  size = getDefaultSize(),
-  variant = getDefaultVariant(),
-  className,
-  maxVisible,
-  LinkComponent = "a",
-  ButtonComponent = "button",
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "breadcrumbs",
-  ...rest
-}) => {
+export const BreadcrumbsBase: React.FC<BreadcrumbsBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    items,
+    "aria-label": ariaLabel = "Breadcrumbs",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    theme = styleConfig.defaultTheme,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    state,
+    separator,
+    classMap,
+    disabled = false,
+    size = styleConfig.defaultSize,
+    variant = styleConfig.defaultVariant,
+    className,
+    maxVisible,
+    LinkComponent = "a",
+    ButtonComponent = "button",
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "breadcrumbs",
+    ...rest
+  } = props;
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleExpand = () => {
@@ -64,7 +61,7 @@ export const BreadcrumbsBase: React.FC<BreadcrumbsBaseProps> = ({
         classMap[theme],
         state && classMap[state],
         classMap[size],
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         disabled && classMap.disabled,
         (variant === "outline" || variant === "glassOutline") &&
@@ -82,6 +79,7 @@ export const BreadcrumbsBase: React.FC<BreadcrumbsBaseProps> = ({
       variant,
       className,
       classMap,
+      styleConfig.defaultShadow,
     ],
   );
 

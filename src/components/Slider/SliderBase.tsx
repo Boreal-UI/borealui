@@ -3,52 +3,49 @@ import { SliderProps } from "./Slider.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const SliderBase: React.FC<
   SliderProps & { classMap: Record<string, string> }
-> = ({
-  value,
-  onChange,
-  onValueChange,
-  id,
-  name,
-  min = 0,
-  max = 100,
-  step = 1,
-  label,
-  labelPosition = "top",
-  size = getDefaultSize(),
-  rounding = getDefaultRounding(),
-  shadow,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  showValue = true,
-  units,
-  className,
-  disabled = false,
-  required = false,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-valuetext": ariaValueText,
-  "aria-valuemin": ariaValueMin,
-  "aria-valuemax": ariaValueMax,
-  "aria-valuenow": ariaValueNow,
-  "aria-invalid": ariaInvalid,
-  "aria-orientation": ariaOrientation = "horizontal",
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "slider",
-  classMap,
-  ...rest
-}) => {
+> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    value,
+    onChange,
+    onValueChange,
+    id,
+    name,
+    min = 0,
+    max = 100,
+    step = 1,
+    label,
+    labelPosition = "top",
+    size = styleConfig.defaultSize,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    state,
+    showValue = true,
+    units,
+    className,
+    disabled = false,
+    required = false,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-valuetext": ariaValueText,
+    "aria-valuemin": ariaValueMin,
+    "aria-valuemax": ariaValueMax,
+    "aria-valuenow": ariaValueNow,
+    "aria-invalid": ariaInvalid,
+    "aria-orientation": ariaOrientation = "horizontal",
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "slider",
+    classMap,
+    ...rest
+  } = props;
   const uid = useId();
   const resolvedLabelPosition = resolvePropAlias(labelPosition);
 
@@ -80,7 +77,7 @@ const SliderBase: React.FC<
         classMap[theme],
         state && classMap[state],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         className,
       ),
@@ -94,6 +91,7 @@ const SliderBase: React.FC<
       className,
       shadow,
       rounding,
+      styleConfig.defaultShadow,
     ],
   );
 

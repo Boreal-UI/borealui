@@ -11,19 +11,19 @@ import {
 import { SplitPaneBaseProps } from "./SplitPane.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, Math.round(value)));
 
 const SplitPaneBase = forwardRef<HTMLDivElement, SplitPaneBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       startPane,
       endPane,
       children,
@@ -35,10 +35,10 @@ const SplitPaneBase = forwardRef<HTMLDivElement, SplitPaneBaseProps>(
       resizable = true,
       onSizeChange,
       separatorAriaLabel = "Resize panes",
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       disabled = false,
       loading = false,
@@ -52,9 +52,7 @@ const SplitPaneBase = forwardRef<HTMLDivElement, SplitPaneBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "split-pane",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const rootRef = useRef<HTMLDivElement | null>(null);
     const [internalSize, setInternalSize] = useState(defaultSize);
     const paneSize = clamp(size ?? internalSize, minSize, maxSize);
@@ -132,7 +130,7 @@ const SplitPaneBase = forwardRef<HTMLDivElement, SplitPaneBaseProps>(
           disabled && classMap.disabled,
           loading && classMap.loading,
           !isResizable && classMap.static,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -148,7 +146,8 @@ const SplitPaneBase = forwardRef<HTMLDivElement, SplitPaneBaseProps>(
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const rootStyle = {

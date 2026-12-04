@@ -11,12 +11,8 @@ import { combineClassNames } from "../../utils/classNames";
 import { composeEventHandlers } from "../../utils/eventHandlers";
 import { TooltipProps, TriggerElementProps } from "./Tooltip.types";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 function mergeIds(...values: Array<string | undefined>) {
   return values.filter(Boolean).join(" ") || undefined;
@@ -26,12 +22,16 @@ const TooltipBase = forwardRef<
   HTMLDivElement,
   TooltipProps & { classMap: Record<string, string> }
 >(function TooltipBase(
-  {
+  props,
+  ref,
+) {
+  const styleConfig = useBorealStyleConfig();
+  const {
     content,
     placement = "top",
-    theme = getDefaultTheme(),
-    variant = getDefaultVariant(),
-    rounding = getDefaultRounding(),
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
     shadow,
     state,
     children,
@@ -48,9 +48,7 @@ const TooltipBase = forwardRef<
     testId = dataTestId ?? "tooltip",
     classMap,
     ...rest
-  },
-  ref,
-) {
+  } = props;
   const generatedId = useId();
   const tooltipId = id ?? generatedId;
 
@@ -89,10 +87,10 @@ const TooltipBase = forwardRef<
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
         (variant === "outline" || variant === "glassOutline") && classMap.outline,
         visible && classMap.visible,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
       ),
-    [classMap, placement, theme, state, variant, visible, shadow, rounding],
+    [classMap, placement, theme, state, variant, visible, shadow, rounding, styleConfig.defaultShadow],
   );
 
   let trigger: React.ReactNode;

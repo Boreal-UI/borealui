@@ -9,55 +9,52 @@ import {
 } from "react";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import { ComboBoxBaseProps, ComboBoxOption } from "./ComboBox.types";
 import { scrollActiveOptionIntoView } from "../../utils/scrollActiveOptionIntoView";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-export default function ComboBoxBase({
-  options,
-  value,
-  inputValue,
-  onChange,
-  onInputChange,
-  label,
-  labelPosition = "top",
-  placeholder = "Search options",
-  emptyMessage = "No options found",
-  loading = false,
-  loadingMessage = "Loading options",
-  disabled = false,
-  required = false,
-  name,
-  id,
-  theme = getDefaultTheme(),
-  state,
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  size = getDefaultSize(),
-  className,
-  layoutClassName,
-  labelClassName,
-  inputClassName,
-  listboxClassName,
-  optionClassName,
-  helperText,
-  errorMessage,
-  helperTextClassName,
-  errorClassName,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  testId,
-  "data-testid": dataTestId,
-  classMap,
-}: ComboBoxBaseProps) {
+export default function ComboBoxBase(props: ComboBoxBaseProps) {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    options,
+    value,
+    inputValue,
+    onChange,
+    onInputChange,
+    label,
+    labelPosition = "top",
+    placeholder = "Search options",
+    emptyMessage = "No options found",
+    loading = false,
+    loadingMessage = "Loading options",
+    disabled = false,
+    required = false,
+    name,
+    id,
+    theme = styleConfig.defaultTheme,
+    state,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    size = styleConfig.defaultSize,
+    className,
+    layoutClassName,
+    labelClassName,
+    inputClassName,
+    listboxClassName,
+    optionClassName,
+    helperText,
+    errorMessage,
+    helperTextClassName,
+    errorClassName,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    testId,
+    "data-testid": dataTestId,
+    classMap,
+  } = props;
   const generatedId = useId();
   const resolvedId = id ?? `${generatedId}-combobox`;
   const resolvedTestId = testId ?? dataTestId ?? "combobox";
@@ -145,7 +142,7 @@ export default function ComboBoxBase({
         (variant === "outline" || variant === "glassOutline") &&
           classMap.outline,
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         disabled && classMap.disabled,
         className,
@@ -160,6 +157,7 @@ export default function ComboBoxBase({
       rounding,
       disabled,
       className,
+      styleConfig.defaultShadow,
     ],
   );
 

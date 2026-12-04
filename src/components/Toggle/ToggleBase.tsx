@@ -2,17 +2,16 @@ import { forwardRef, KeyboardEvent, useId, useMemo } from "react";
 import { combineClassNames } from "../../utils/classNames";
 import { ToggleBaseProps } from "./Toggle.types";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const ToggleBase = forwardRef<HTMLButtonElement, ToggleBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       checked,
       onChange,
       label,
@@ -24,20 +23,18 @@ const ToggleBase = forwardRef<HTMLButtonElement, ToggleBaseProps>(
       "aria-errormessage": ariaErrorMessage,
       "aria-disabled": ariaDisabled,
       tabIndex,
-      theme = getDefaultTheme(),
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      theme = styleConfig.defaultTheme,
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       state,
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       disabled = false,
       classMap,
       className,
       "data-testid": dataTestId,
       testId = dataTestId ?? "toggle",
-    },
-    ref,
-  ) => {
+    } = props;
     const uid = useId();
 
     const buttonId = id ?? `${testId}-button-${uid}`;
@@ -99,10 +96,10 @@ const ToggleBase = forwardRef<HTMLButtonElement, ToggleBaseProps>(
           (variant === "glass" || variant === "glassOutline") &&
             classMap.glassTrack,
           checked && classMap.active,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
         ),
-      [classMap, theme, variant, checked, shadow, rounding],
+      [classMap, theme, variant, checked, shadow, rounding, styleConfig.defaultShadow],
     );
 
     return (

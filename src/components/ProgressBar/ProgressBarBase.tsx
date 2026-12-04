@@ -2,41 +2,35 @@ import React, { useId } from "react";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName, getDefaultRounding, getDefaultSize, getDefaultVariant, getDefaultTheme } from "../../config/boreal-style-config";
 import { BaseProgressBarProps } from "./ProgressBar.types";
-
-const BaseProgressBar: React.FC<BaseProgressBarProps> = ({
-  value = 0,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  size = getDefaultSize(),
-  rounding = getDefaultRounding(),
-  shadow,
-  animated = true,
-  indeterminate = false,
-  className,
-  "aria-label": ariaLabel = "Progress",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-valuetext": ariaValueText,
-  label,
-  showValue = false,
-  units = "%",
-  labelPosition = "top",
-  labelId,
-  description,
-  descriptionId,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "progressbar",
-  classMap,
-}) => {
+const BaseProgressBar: React.FC<BaseProgressBarProps> = (props) => {
+  const {
+    value = 0,
+    theme = getDefaultTheme(),
+    variant = getDefaultVariant(),
+    state,
+    size = getDefaultSize(),
+    rounding = getDefaultRounding(),
+    shadow,
+    animated = true,
+    indeterminate = false,
+    className,
+    "aria-label": ariaLabel = "Progress",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-valuetext": ariaValueText,
+    label,
+    showValue = false,
+    units = "%",
+    labelPosition = "top",
+    labelId,
+    description,
+    descriptionId,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "progressbar",
+    classMap,
+  } = props;
   const generatedId = useId();
   const resolvedLabelPosition = resolvePropAlias(labelPosition);
   const numeric = Number(value);

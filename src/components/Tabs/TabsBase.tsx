@@ -3,13 +3,8 @@ import { BaseTabsProps, Tab } from "./Tabs.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 type Dir = 1 | -1;
 type TabIdentity = string | Tab | null;
@@ -56,30 +51,32 @@ const getClass = (
   return undefined;
 };
 
-const TabsBase: React.FC<BaseTabsProps> = ({
-  tabs,
-  defaultValue = 0,
-  value,
-  onValueChange,
-  "aria-label": ariaLabel = "Tabs",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-live": ariaLive,
-  tabListId,
-  rounding = getDefaultRounding(),
-  shadow,
-  className,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  size = getDefaultSize(),
-  orientation = "horizontal",
-  activationMode = "auto",
-  idBase,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "tabs",
-  classMap,
-}) => {
+const TabsBase: React.FC<BaseTabsProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    tabs,
+    defaultValue = 0,
+    value,
+    onValueChange,
+    "aria-label": ariaLabel = "Tabs",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-live": ariaLive,
+    tabListId,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    className,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    state,
+    size = styleConfig.defaultSize,
+    orientation = "horizontal",
+    activationMode = "auto",
+    idBase,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "tabs",
+    classMap,
+  } = props;
   const resolvedOrientation = resolvePropAlias(orientation);
   const uid = useId();
 
@@ -152,14 +149,14 @@ const TabsBase: React.FC<BaseTabsProps> = ({
 
   const tabBaseClassNames = useMemo(() => {
     const tabClass = getClass(classMap, ["tab", "tabs_tab"]) ?? "";
-    const shadowClass = getShadowClassName(classMap, theme, shadow) ?? "";
+    const shadowClass = getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow) ?? "";
     const roundingClass = rounding
       ? (classMap[`round${capitalize(rounding)}`] ??
         classMap[`tabs_round-${capitalize(rounding)}`])
       : "";
 
     return combineClassNames(tabClass, shadowClass, roundingClass);
-  }, [classMap, theme, shadow, rounding]);
+  }, [classMap, theme, shadow, rounding, styleConfig.defaultShadow]);
 
   const activeClass = useMemo(() => {
     return getClass(classMap, ["active", "tabs_active"]) ?? "";

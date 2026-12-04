@@ -3,16 +3,16 @@ import { FieldSetBaseProps } from "./FieldSet.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const FieldSetBase = forwardRef<HTMLFieldSetElement, FieldSetBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       children,
       legend,
       label,
@@ -25,10 +25,10 @@ const FieldSetBase = forwardRef<HTMLFieldSetElement, FieldSetBaseProps>(
       hideLegend = false,
       layout = "stack",
       spacing = "md",
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       disabled = false,
       loading = false,
@@ -52,9 +52,7 @@ const FieldSetBase = forwardRef<HTMLFieldSetElement, FieldSetBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "field-set",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const generatedId = useId();
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const resolvedLayout = resolvePropAlias(layout);
@@ -98,7 +96,7 @@ const FieldSetBase = forwardRef<HTMLFieldSetElement, FieldSetBaseProps>(
             classMap.outline,
           (variant === "glass" || variant === "glassOutline") && classMap.glass,
           disabled && classMap.disabled,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           containerClassName,
         ),
@@ -112,7 +110,8 @@ const FieldSetBase = forwardRef<HTMLFieldSetElement, FieldSetBaseProps>(
         shadow,
         rounding,
         containerClassName,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const rootClass = useMemo(

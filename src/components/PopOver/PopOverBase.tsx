@@ -13,43 +13,41 @@ import React, {
 import { BasePopOverProps, TriggerElementProps } from "./PopOver.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import { useAnimationFrameCallback } from "../../hooks/useAnimationFrameCallback";
 import { useOutsideInteraction } from "../../hooks/useOutsideInteraction";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-const BasePopOver: React.FC<BasePopOverProps> = ({
-  trigger,
-  content,
-  asChild = false,
-  placement = "bottom",
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  state,
-  className,
-  contentClassName,
-  role = "dialog",
-  triggerAriaLabel,
-  triggerTitle,
-  disabled = false,
-  id,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-modal": ariaModal,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "popover",
-  classMap,
-}): JSX.Element => {
+const BasePopOver: React.FC<BasePopOverProps> = (props): JSX.Element => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    trigger,
+    content,
+    asChild = false,
+    placement = "bottom",
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    state,
+    className,
+    contentClassName,
+    role = "dialog",
+    triggerAriaLabel,
+    triggerTitle,
+    disabled = false,
+    id,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-modal": ariaModal,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "popover",
+    classMap,
+  } = props;
   const [open, setOpen] = useState(false);
   const [rendered, setRendered] = useState(false);
   const [dynamicPlacement, setDynamicPlacement] = useState(placement);
@@ -204,7 +202,7 @@ const BasePopOver: React.FC<BasePopOverProps> = ({
         classMap[theme],
         state && classMap[state],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         contentClassName,
       ),
@@ -218,6 +216,7 @@ const BasePopOver: React.FC<BasePopOverProps> = ({
       shadow,
       rounding,
       contentClassName,
+      styleConfig.defaultShadow,
     ],
   );
 

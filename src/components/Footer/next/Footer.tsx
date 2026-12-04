@@ -11,11 +11,15 @@ import IconButton from "../../IconButton/next/IconButton";
 import ThemeSelect from "../../Select/ThemeSelect/next/ThemeSelect";
 
 import styles from "./Footer.module.scss";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const Footer: React.FC<FooterProps> = (props) => {
   return (
     <FooterBase
-      {...props}
+      {...useBorealStyleProps(props, {
+        "theme": "defaultTheme",
+        "variant": "defaultVariant"
+      })}
       IconButton={IconButton}
       ImageComponent={Image}
       ThemeSelect={ThemeSelect}

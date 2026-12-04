@@ -2,14 +2,14 @@ import React, { forwardRef } from "react";
 import { DividerBaseProps } from "./Divider.types";
 import { combineClassNames } from "../../utils/classNames";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getDefaultVariant, getDefaultTheme } from "../../config/boreal-style-config";
 
 const DividerBase = forwardRef<HTMLElement, DividerBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const {
       orientation = "horizontal",
       thickness = "1px",
       length = "100%",
@@ -27,9 +27,7 @@ const DividerBase = forwardRef<HTMLElement, DividerBaseProps>(
       testId = dataTestId ?? "divider",
       style,
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const resolvedOrientation = resolvePropAlias(orientation);
     const isVertical = resolvedOrientation === "vertical";
     const ComponentTag = as;

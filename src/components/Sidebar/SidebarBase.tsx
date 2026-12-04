@@ -1,61 +1,59 @@
 import React, { useState, useMemo, useRef, useEffect, useId } from "react";
 import { combineClassNames } from "@/utils/classNames";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "@/config/boreal-style-config";
+import { getShadowClassName } from "@/config/boreal-style-config";
 import { capitalize } from "@/utils/capitalize";
 import { mergeSafeRel, sanitizeNavigationHref } from "@/utils/navigationSecurity";
 import { ChevronDownIcon } from "@/Icons";
 import { BaseSidebarProps, SidebarLink } from "./Sidebar.types";
+import { useBorealStyleConfig } from "@/config/BorealStyleProvider";
 
-const SidebarBase: React.FC<BaseSidebarProps> = ({
-  links,
-  classMap,
-  LinkComponent = "a",
-  isLinkActive,
-  hasActiveChild,
-  theme = getDefaultTheme(),
-  rounding = getDefaultRounding(),
-  shadow,
-  state,
-  showFooter = false,
-  footerLinks,
-  footerVersion,
-  variant = getDefaultVariant(),
-  className,
+const SidebarBase: React.FC<BaseSidebarProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    links,
+    classMap,
+    LinkComponent = "a",
+    isLinkActive,
+    hasActiveChild,
+    theme = styleConfig.defaultTheme,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    state,
+    showFooter = false,
+    footerLinks,
+    footerVersion,
+    variant = styleConfig.defaultVariant,
+    className,
 
-  navClassName,
-  listClassName,
-  childListClassName,
-  itemClassName,
-  linkClassName,
-  childLinkClassName,
-  activeClassName,
-  expandButtonClassName,
-  iconClassName,
-  expandLabelClassName,
-  chevronClassName,
-  chevronOpenClassName,
-  submenuClassName,
-  submenuOpenClassName,
-  footerClassName,
-  footerLinkClassName,
-  footerVersionClassName,
+    navClassName,
+    listClassName,
+    childListClassName,
+    itemClassName,
+    linkClassName,
+    childLinkClassName,
+    activeClassName,
+    expandButtonClassName,
+    iconClassName,
+    expandLabelClassName,
+    chevronClassName,
+    chevronOpenClassName,
+    submenuClassName,
+    submenuOpenClassName,
+    footerClassName,
+    footerLinkClassName,
+    footerVersionClassName,
 
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "sidebar",
-  "aria-label": ariaLabel = "Sidebar navigation",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  footerAriaLabel = "Sidebar footer",
-  footerAriaLabelledBy,
-  getExpandButtonAriaLabel,
-  getExpandButtonAriaDescription,
-  ...rest
-}) => {
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "sidebar",
+    "aria-label": ariaLabel = "Sidebar navigation",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    footerAriaLabel = "Sidebar footer",
+    footerAriaLabelledBy,
+    getExpandButtonAriaLabel,
+    getExpandButtonAriaDescription,
+    ...rest
+  } = props;
   const generatedId = useId();
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
 
@@ -97,13 +95,13 @@ const SidebarBase: React.FC<BaseSidebarProps> = ({
         className,
         classMap[theme],
         state && classMap[state],
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         (variant === "outline" || variant === "glassOutline") &&
           classMap.outline,
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
       ),
-    [classMap, className, theme, state, variant, rounding, shadow],
+    [classMap, className, theme, state, variant, rounding, shadow, styleConfig.defaultShadow],
   );
 
   const renderLinks = (items: SidebarLink[], isChild = false, parent = "") => (

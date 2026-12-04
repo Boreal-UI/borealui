@@ -11,6 +11,7 @@ import React, {
   useContext,
 } from "react";
 import { ThemeScopeContext } from "./ThemeScopeContext";
+import { useBorealStyleConfig } from "../config/BorealStyleProvider";
 import { getThemeAttributes, resolveThemeScheme } from "./themeRuntime";
 import { ThemeContextType, ThemeProviderProps } from "./ThemeContext.types";
 import {
@@ -66,6 +67,7 @@ const ThemeProvider: React.FC<ThemeProviderProps> = ({
   scope,
 }) => {
   const parentScope = useContext(ThemeScopeContext);
+  const { defaultColorSchemeName: defaultSchemeName } = useBorealStyleConfig();
   const isLocal = (scope ?? (parentScope ? "local" : "document")) === "local";
   const [hasResolvedInitialScheme, setHasResolvedInitialScheme] =
     useState(false);
@@ -86,11 +88,12 @@ const ThemeProvider: React.FC<ThemeProviderProps> = ({
       const nextIndex = resolveSchemeIndex(schemes, {
         initialSchemeName,
         savedSchemeName,
+        defaultSchemeName,
       });
 
       return schemes[nextIndex]?.name ?? schemes[0]?.name ?? "";
     },
-    [initialSchemeName, schemes],
+    [initialSchemeName, schemes, defaultSchemeName],
   );
 
   const [selectedSchemeName, setSelectedSchemeNameState] = useState<string>(
@@ -165,10 +168,12 @@ const ThemeProvider: React.FC<ThemeProviderProps> = ({
       customSchemes: stableCustomSchemes,
       initialSchemeName,
       themeCookieName,
+      defaultSchemeName,
       useOnlyCustomSchemes,
     });
   }, [
     enableThemeScript,
+    defaultSchemeName,
     initialSchemeName,
     stableCustomSchemes,
     themeCookieName,

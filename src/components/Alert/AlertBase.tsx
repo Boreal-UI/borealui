@@ -1,37 +1,34 @@
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName, getDefaultRounding, getDefaultTheme } from "../../config/boreal-style-config";
 import { AlertBaseProps } from "./Alert.types";
 
-export default function AlertBase({
-  children,
-  title,
-  icon,
-  actions,
-  theme = getDefaultTheme(),
-  state,
-  variant = "solid",
-  rounding = getDefaultRounding(),
-  shadow,
-  dismissible = false,
-  onDismiss,
-  role = state === "error" ? "alert" : "status",
-  className,
-  iconClassName,
-  contentClassName,
-  titleClassName,
-  messageClassName,
-  actionsClassName,
-  dismissButtonClassName,
-  dismissLabel = "Dismiss alert",
-  testId,
-  "data-testid": dataTestId,
-  classMap,
-}: AlertBaseProps) {
+export default function AlertBase(props: AlertBaseProps) {
+  const {
+    children,
+    title,
+    icon,
+    actions,
+    theme = getDefaultTheme(),
+    state,
+    variant = "solid",
+    rounding = getDefaultRounding(),
+    shadow,
+    dismissible = false,
+    onDismiss,
+    role = state === "error" ? "alert" : "status",
+    className,
+    iconClassName,
+    contentClassName,
+    titleClassName,
+    messageClassName,
+    actionsClassName,
+    dismissButtonClassName,
+    dismissLabel = "Dismiss alert",
+    testId,
+    "data-testid": dataTestId,
+    classMap,
+  } = props;
   const resolvedTestId = testId ?? dataTestId ?? "alert";
   const alertClassName = combineClassNames(
     classMap.alert,

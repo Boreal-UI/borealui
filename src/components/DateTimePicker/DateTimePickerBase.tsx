@@ -4,17 +4,16 @@ import { combineClassNames } from "../../utils/classNames";
 import { CalendarIcon } from "../../Icons";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const DateTimePickerBase = forwardRef<HTMLDivElement, DateTimePickerBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       value,
       defaultValue,
       onChange,
@@ -32,12 +31,12 @@ const DateTimePickerBase = forwardRef<HTMLDivElement, DateTimePickerBaseProps>(
       helperText,
       errorMessage,
       fullWidth = false,
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       disabled = false,
       loading = false,
       pickerButtonAriaLabel = "Open date and time picker",
@@ -69,9 +68,7 @@ const DateTimePickerBase = forwardRef<HTMLDivElement, DateTimePickerBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "datetime-picker",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const generatedId = useId();
     const inputRef = useRef<HTMLInputElement>(null);
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
@@ -132,7 +129,7 @@ const DateTimePickerBase = forwardRef<HTMLDivElement, DateTimePickerBaseProps>(
           readOnly && classMap.readOnly,
           loading && classMap.loading,
           fullWidth && classMap.fullWidth,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -150,7 +147,8 @@ const DateTimePickerBase = forwardRef<HTMLDivElement, DateTimePickerBaseProps>(
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const openPicker = () => {

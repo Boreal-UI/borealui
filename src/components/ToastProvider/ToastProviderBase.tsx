@@ -11,15 +11,12 @@ import {
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import {
-  getDefaultRounding,
-  getDefaultShadow,
-} from "../../config/boreal-style-config";
-import {
   Toast,
   ToastContextValue,
   ToastInput,
   ToastProviderBaseProps,
 } from "./ToastProvider.types";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 
@@ -50,18 +47,20 @@ const TOAST_EXIT_DURATION = 160;
 const TOAST_SWIPE_DISTANCE = 80;
 const TOAST_SWIPE_VELOCITY = 0.11;
 
-export default function ToastProviderBase({
-  children,
-  placement = "topRight",
-  defaultDuration = 5000,
-  rounding = getDefaultRounding(),
-  shadow = getDefaultShadow(),
-  className,
-  toastClassName,
-  testId,
-  "data-testid": dataTestId,
-  classMap,
-}: ToastProviderBaseProps) {
+export default function ToastProviderBase(props: ToastProviderBaseProps) {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    children,
+    placement = "topRight",
+    defaultDuration = 5000,
+    rounding = styleConfig.defaultRounding,
+    shadow = styleConfig.defaultShadow,
+    className,
+    toastClassName,
+    testId,
+    "data-testid": dataTestId,
+    classMap,
+  } = props;
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [renderedToasts, setRenderedToasts] = useState<Toast[]>([]);
   const [exitingIds, setExitingIds] = useState<Set<string>>(new Set());

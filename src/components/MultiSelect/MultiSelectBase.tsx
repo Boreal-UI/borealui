@@ -7,13 +7,8 @@ import { capitalize } from "../../utils/capitalize";
 import { composeEventHandlers } from "../../utils/eventHandlers";
 import { resolvePropAlias } from "../../utils/propAliases";
 import { scrollActiveOptionIntoView } from "../../utils/scrollActiveOptionIntoView";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const getOptionText = (option: MultiSelectOption): string => {
   if (option.searchText) return option.searchText;
@@ -22,7 +17,11 @@ const getOptionText = (option: MultiSelectOption): string => {
 
 const MultiSelectBase = forwardRef<HTMLDivElement, MultiSelectBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       options,
       value,
       defaultValue = [],
@@ -41,12 +40,12 @@ const MultiSelectBase = forwardRef<HTMLDivElement, MultiSelectBaseProps>(
       name,
       form,
       required = false,
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       disabled = false,
       loading = false,
       classMap,
@@ -72,9 +71,7 @@ const MultiSelectBase = forwardRef<HTMLDivElement, MultiSelectBaseProps>(
       testId = dataTestId ?? "multi-select",
       onKeyDown,
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const generatedId = useId();
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const isControlled = value !== undefined;
@@ -329,7 +326,7 @@ const MultiSelectBase = forwardRef<HTMLDivElement, MultiSelectBaseProps>(
           disabled && classMap.disabled,
           loading && classMap.loading,
           open && classMap.open,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -345,7 +342,8 @@ const MultiSelectBase = forwardRef<HTMLDivElement, MultiSelectBaseProps>(
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     return (

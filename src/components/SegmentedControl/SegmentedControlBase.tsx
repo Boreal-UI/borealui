@@ -16,12 +16,8 @@ import { combineClassNames } from "../../utils/classNames";
 import { useFormReset } from "../../hooks/useFormReset";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const getEnabledOptionIndexes = (options: SegmentedControlOption[]) =>
   options.reduce<number[]>((indexes, option, index) => {
@@ -34,7 +30,11 @@ const SegmentedControlBase = forwardRef<
   SegmentedControlBaseProps
 >(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       children,
       options = [],
       value,
@@ -48,10 +48,10 @@ const SegmentedControlBase = forwardRef<
       loopNavigation = true,
       fullWidth = false,
       equalWidth = false,
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       disabled = false,
       loading = false,
@@ -69,9 +69,7 @@ const SegmentedControlBase = forwardRef<
       "data-testid": dataTestId,
       testId = dataTestId ?? "segmented-control",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const generatedId = useId();
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -152,7 +150,7 @@ const SegmentedControlBase = forwardRef<
           orientation === "vertical" && classMap.vertical,
           fullWidth && classMap.fullWidth,
           equalWidth && classMap.equalWidth,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -169,7 +167,8 @@ const SegmentedControlBase = forwardRef<
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const focusOption = useCallback((index: number) => {

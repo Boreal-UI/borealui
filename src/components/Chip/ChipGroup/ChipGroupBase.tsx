@@ -20,7 +20,7 @@ import type {
 } from "./ChipGroup.types";
 import type { ChipProps } from "../Chip.types";
 import { combineClassNames } from "@/utils/classNames";
-import { getDefaultSize } from "@/config/boreal-style-config";
+import { useBorealStyleConfig } from "@/config/BorealStyleProvider";
 
 export type ChipGroupBaseProps = ChipGroupProps & {
   ChipComponent: React.ElementType;
@@ -29,20 +29,22 @@ export type ChipGroupBaseProps = ChipGroupProps & {
 
 const ChipGroupBase = forwardRef<ChipGroupRef, ChipGroupBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       chips,
       children,
       onRemove,
       placement = "topCenter",
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       className,
       ChipComponent,
       classMap,
       "data-testid": dataTestId,
       testId = dataTestId ?? "chip-group",
-    },
-    ref,
-  ) => {
+    } = props;
     const isChildrenMode = children != null;
     const generatedId = useId().replace(/:/g, "");
     const normalizeChips = useCallback(

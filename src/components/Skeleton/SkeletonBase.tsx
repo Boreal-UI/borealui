@@ -1,35 +1,33 @@
 import React, { useId } from "react";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultRounding,
-  getDefaultShadow,
-} from "../../config/boreal-style-config";
 import { ExtraProps, SkeletonBaseProps } from "./Skeleton.types";
+import { getDefaultShadow, getDefaultRounding } from "../../config/boreal-style-config";
 
-const SkeletonBase: React.FC<SkeletonBaseProps & ExtraProps> = ({
-  width = "100%",
-  height = "100%",
-  rounding = getDefaultRounding(),
-  shadow = getDefaultShadow(),
-  className,
-  label = "Loading content...",
-  announce = true,
-  animate = true,
-  as: Tag = "div",
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "skeleton-loader",
-  classMap,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-live": ariaLive,
-  "aria-busy": ariaBusy,
-  "aria-hidden": ariaHidden,
-  role,
+const SkeletonBase: React.FC<SkeletonBaseProps & ExtraProps> = (props) => {
+  const {
+    width = "100%",
+    height = "100%",
+    rounding = getDefaultRounding(),
+    shadow = getDefaultShadow(),
+    className,
+    label = "Loading content...",
+    announce = true,
+    animate = true,
+    as: Tag = "div",
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "skeleton-loader",
+    classMap,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-live": ariaLive,
+    "aria-busy": ariaBusy,
+    "aria-hidden": ariaHidden,
+    role,
 
-  ...rest
-}) => {
+    ...rest
+  } = props;
   const generatedId = useId();
   const descriptionId = `${generatedId}-desc`;
 

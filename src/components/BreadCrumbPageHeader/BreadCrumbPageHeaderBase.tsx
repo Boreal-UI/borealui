@@ -2,19 +2,16 @@ import { forwardRef } from "react";
 import { BreadCrumbPageHeaderBaseProps } from "./BreadCrumbPageHeader.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
-
+import { getShadowClassName, getDefaultRounding, getDefaultVariant, getDefaultTheme } from "../../config/boreal-style-config";
 const BreadCrumbPageHeaderBase = forwardRef<
   HTMLElement,
   BreadCrumbPageHeaderBaseProps
 >(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const {
       breadcrumbs = [],
       title,
       titleAs: Title = "h1",
@@ -38,9 +35,7 @@ const BreadCrumbPageHeaderBase = forwardRef<
       "data-testid": dataTestId,
       testId = dataTestId ?? "bread-crumb-page-header",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const rootClass = combineClassNames(
       classMap.root,
       classMap[theme],

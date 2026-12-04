@@ -1,36 +1,33 @@
 import React, { useId } from "react";
 import { combineClassNames } from "../../utils/classNames";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
 import { StepperBaseProps } from "./Stepper.types";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const StepperBase: React.FC<StepperBaseProps> = ({
-  steps,
-  activeStep,
-  onStepClick,
-  disableBackNavigation = false,
-  orientation = "horizontal",
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  size = getDefaultSize(),
-  shadow,
-  rounding = getDefaultRounding(),
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "stepper",
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  groupLabel = "Progress Stepper",
-  getStepAriaLabel,
-  classMap,
-  className,
-  IconButtonComponent,
-}) => {
+const StepperBase: React.FC<StepperBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    steps,
+    activeStep,
+    onStepClick,
+    disableBackNavigation = false,
+    orientation = "horizontal",
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    state,
+    size = styleConfig.defaultSize,
+    shadow,
+    rounding = styleConfig.defaultRounding,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "stepper",
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    groupLabel = "Progress Stepper",
+    getStepAriaLabel,
+    classMap,
+    className,
+    IconButtonComponent,
+  } = props;
   const generatedId = useId();
   const stepCount = steps.length;
   const fallbackGroupLabelId = `${generatedId}-label`;

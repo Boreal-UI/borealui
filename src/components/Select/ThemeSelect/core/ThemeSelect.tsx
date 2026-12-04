@@ -1,20 +1,20 @@
 import { useContext, useMemo, forwardRef } from "react";
 import Select from "../../core/Select";
 import { ThemeContext } from "../../../../context/ThemeContext";
-import {
-  getDefaultRounding,
-  getDefaultShadow,
-  getDefaultTheme,
-} from "@/config/boreal-style-config";
 import { ThemeSelectProps } from "../../Select.types";
+import { useBorealStyleConfig } from "@/config/BorealStyleProvider";
 
 const UserThemeSettings = forwardRef<HTMLSelectElement, ThemeSelectProps>(
   (
-    {
-      theme = getDefaultTheme(),
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
+      theme = styleConfig.defaultTheme,
       variant,
-      shadow = getDefaultShadow(),
-      rounding = getDefaultRounding(),
+      shadow = styleConfig.defaultShadow,
+      rounding = styleConfig.defaultRounding,
       "data-testid": dataTestId,
       testId = dataTestId ?? "theme-select",
       state = "",
@@ -30,9 +30,7 @@ const UserThemeSettings = forwardRef<HTMLSelectElement, ThemeSelectProps>(
       labelPosition,
       name,
       id,
-    },
-    ref,
-  ) => {
+    } = props;
     const ctx = useContext(ThemeContext);
     if (!ctx)
       throw new Error("ThemeContext is undefined. Wrap with ThemeProvider.");

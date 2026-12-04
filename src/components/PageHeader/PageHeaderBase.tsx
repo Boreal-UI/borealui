@@ -2,16 +2,13 @@ import { forwardRef } from "react";
 import { PageHeaderBaseProps } from "./PageHeader.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
-
+import { getShadowClassName, getDefaultRounding, getDefaultVariant, getDefaultTheme } from "../../config/boreal-style-config";
 const PageHeaderBase = forwardRef<HTMLElement, PageHeaderBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const {
       title,
       titleAs: Title = "h1",
       label,
@@ -44,9 +41,7 @@ const PageHeaderBase = forwardRef<HTMLElement, PageHeaderBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "page-header",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const rootClass = combineClassNames(
       classMap.root,
       classMap[theme],

@@ -6,11 +6,17 @@ import styles from "./BreadCrumbPageHeader.module.scss";
 import BreadCrumbPageHeaderBase from "../BreadCrumbPageHeaderBase";
 import { BreadCrumbPageHeaderProps } from "../BreadCrumbPageHeader.types";
 import Breadcrumbs from "../../Breadcrumbs/next/Breadcrumbs";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const BreadCrumbPageHeader = forwardRef<HTMLElement, BreadCrumbPageHeaderProps>(
   (props, ref) => (
     <BreadCrumbPageHeaderBase
-      {...props}
+      {...useBorealStyleProps(props, {
+        "theme": "defaultTheme",
+        "variant": "defaultVariant",
+        "rounding": "defaultRounding",
+        "shadow": "defaultShadow"
+      })}
       ref={ref}
       classMap={expandClassMap(styles)}
       BreadCrumbsComponent={Breadcrumbs}

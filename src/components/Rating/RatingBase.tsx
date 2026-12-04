@@ -1,35 +1,33 @@
 import React, { useState, KeyboardEvent, useMemo, useId, useRef } from "react";
 import { StarIcon } from "../../Icons";
 import { combineClassNames } from "../../utils/classNames";
-import {
-  getDefaultVariant,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
 import { BaseRatingProps } from "./Rating.types";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const BaseRating: React.FC<BaseRatingProps> = ({
-  id,
-  value,
-  onChange,
-  max = 5,
-  size = getDefaultSize(),
-  interactive = true,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  className,
-  label,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  starAriaLabelPrefix = "Rate",
-  required = false,
-  readOnly = false,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "rating",
-  classMap,
-}) => {
+const BaseRating: React.FC<BaseRatingProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    id,
+    value,
+    onChange,
+    max = 5,
+    size = styleConfig.defaultSize,
+    interactive = true,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    state,
+    className,
+    label,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    starAriaLabelPrefix = "Rate",
+    required = false,
+    readOnly = false,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "rating",
+    classMap,
+  } = props;
   const uid = useId();
   const safeMax = Math.max(1, Math.floor(max || 1));
   const clampedValue = Math.min(safeMax, Math.max(0, Math.floor(value || 0)));

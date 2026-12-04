@@ -6,42 +6,39 @@ import {
   mergeSafeRel,
   sanitizeNavigationHref,
 } from "../../utils/navigationSecurity";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-export const BadgeBase: React.FC<BadgeBaseProps> = ({
-  children,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-live": ariaLive,
-  "aria-atomic": ariaAtomic,
-  role,
-  tabIndex,
-  theme = getDefaultTheme(),
-  state,
-  disabled = false,
-  rounding = getDefaultRounding(),
-  shadow,
-  title,
-  size = getDefaultSize(),
-  variant = getDefaultVariant(),
-  icon: Icon,
-  className,
-  classMap,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "badge",
-  onClick,
-  href,
-  target: targetProp,
-  rel: relProp,
-  ...rest
-}: BadgeBaseProps) => {
+export const BadgeBase: React.FC<BadgeBaseProps> = (props: BadgeBaseProps) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    children,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-live": ariaLive,
+    "aria-atomic": ariaAtomic,
+    role,
+    tabIndex,
+    theme = styleConfig.defaultTheme,
+    state,
+    disabled = false,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    title,
+    size = styleConfig.defaultSize,
+    variant = styleConfig.defaultVariant,
+    icon: Icon,
+    className,
+    classMap,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "badge",
+    onClick,
+    href,
+    target: targetProp,
+    rel: relProp,
+    ...rest
+  } = props;
   const isTextContent =
     typeof children === "string" || typeof children === "number";
 
@@ -55,7 +52,7 @@ export const BadgeBase: React.FC<BadgeBaseProps> = ({
         classMap[size],
         classMap[theme],
         state && classMap[state],
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         disabled && classMap.disabled,
         (variant === "outline" || variant === "glassOutline") &&
@@ -75,6 +72,7 @@ export const BadgeBase: React.FC<BadgeBaseProps> = ({
       onClick,
       className,
       classMap,
+      styleConfig.defaultShadow,
     ],
   );
 

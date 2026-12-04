@@ -12,12 +12,8 @@ import { InputGroupBaseProps } from "./InputGroup.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 type ChildProps = Record<string, unknown> & {
   id?: string;
@@ -34,7 +30,11 @@ const shouldDisableChild = (child: ReactElement<ChildProps>) =>
 
 const InputGroupBase = forwardRef<HTMLDivElement, InputGroupBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       children,
       label,
       helperText,
@@ -47,10 +47,10 @@ const InputGroupBase = forwardRef<HTMLDivElement, InputGroupBaseProps>(
       endAddon,
       labelPosition = "top",
       fullWidth = true,
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       disabled = false,
       loading = false,
@@ -73,9 +73,7 @@ const InputGroupBase = forwardRef<HTMLDivElement, InputGroupBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "input-group",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const generatedId = useId();
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const childArray = Children.toArray(children);
@@ -177,7 +175,7 @@ const InputGroupBase = forwardRef<HTMLDivElement, InputGroupBaseProps>(
           loading && classMap.loading,
           hasAddons && classMap.withAddons,
           hasInlineAddons && classMap.withInlineAddons,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -193,7 +191,8 @@ const InputGroupBase = forwardRef<HTMLDivElement, InputGroupBaseProps>(
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     return (

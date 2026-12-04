@@ -66,6 +66,8 @@ For timer lifecycles, completion-based polling, repeated component instances, an
 
 ## Setup
 
+For subtree-specific defaults, see [Scoped style configuration](./docs/scoped-style-configuration.md).
+
 Import the global stylesheet once near the top of your application.
 
 ### React

@@ -14,12 +14,7 @@ import { BaseMenuProps, MenuItem, MenuPosition } from "./Menu.types";
 import { combineClassNames } from "../../utils/classNames";
 import { mergeSafeRel, sanitizeNavigationHref } from "../../utils/navigationSecurity";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import {
   getMenuItemPath as getItemPath,
   getParentMenuPath as getParentPath,
@@ -38,6 +33,7 @@ import {
   readFloatingPanelViewport,
   resolveNestedPanelLayout,
 } from "../../utils/floatingPanelGeometry";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const STACKED_MENU_QUERY = "(max-width: 479.98px)";
 
@@ -55,41 +51,43 @@ const isStackedMenuViewport = () =>
   (typeof window.matchMedia === "function" &&
     window.matchMedia(STACKED_MENU_QUERY).matches);
 
-const BaseMenu: React.FC<BaseMenuProps> = ({
-  items,
-  children,
-  trigger,
-  open,
-  defaultOpen = false,
-  position,
-  activation = trigger ? "click" : "contextmenu",
-  onOpenChange,
-  onPositionChange,
-  closeOnSelect = true,
-  focusFirstItemOnOpen = true,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  state,
-  className,
-  targetClassName,
-  triggerClassName,
-  menuClassName,
-  itemClassName,
-  id,
-  menuId,
-  "aria-label": ariaLabel = "Context menu",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "menu",
-  triggerProps,
-  menuProps,
-  onKeyDown,
-  classMap,
-  ...rest
-}: BaseMenuProps): JSX.Element => {
+const BaseMenu: React.FC<BaseMenuProps> = (props: BaseMenuProps): JSX.Element => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    items,
+    children,
+    trigger,
+    open,
+    defaultOpen = false,
+    position,
+    activation = trigger ? "click" : "contextmenu",
+    onOpenChange,
+    onPositionChange,
+    closeOnSelect = true,
+    focusFirstItemOnOpen = true,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    state,
+    className,
+    targetClassName,
+    triggerClassName,
+    menuClassName,
+    itemClassName,
+    id,
+    menuId,
+    "aria-label": ariaLabel = "Context menu",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "menu",
+    triggerProps,
+    menuProps,
+    onKeyDown,
+    classMap,
+    ...rest
+  } = props;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [internalPosition, setInternalPosition] = useState<MenuPosition>(
     position ?? { x: 0, y: 0 },
@@ -302,7 +300,7 @@ const BaseMenu: React.FC<BaseMenuProps> = ({
         classMap[theme],
         state && classMap[state],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         menuClassName,
         menuProps?.className,
@@ -316,6 +314,7 @@ const BaseMenu: React.FC<BaseMenuProps> = ({
       shadow,
       state,
       theme,
+      styleConfig.defaultShadow,
     ],
   );
 
@@ -327,7 +326,7 @@ const BaseMenu: React.FC<BaseMenuProps> = ({
       classMap[theme],
       state && classMap[state],
       (variant === "glass" || variant === "glassOutline") && classMap.glass,
-      getShadowClassName(classMap, theme, shadow),
+      getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
       rounding && classMap[`round${capitalize(rounding)}`],
     );
 

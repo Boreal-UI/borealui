@@ -12,18 +12,18 @@ import { getInitials } from "../../utils/getInitials";
 import { combineClassNames } from "../../utils/classNames";
 import { mergeSafeRel, sanitizeNavigationHref } from "../../utils/navigationSecurity";
 import { FallbackUserIcon } from "../../Icons/index";
-import {
-  getDefaultVariant,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 export const AvatarBase = forwardRef<
   HTMLButtonElement | HTMLAnchorElement,
   AvatarBaseProps
 >(function AvatarBase(
-  {
+  props,
+  ref,
+) {
+  const styleConfig = useBorealStyleConfig();
+  const {
     src,
     alt,
     name,
@@ -39,11 +39,11 @@ export const AvatarBase = forwardRef<
     statusPosition = "bottomRight",
     fallback,
     children,
-    size = getDefaultSize(),
+    size = styleConfig.defaultSize,
     shadow,
     shape = "circle",
-    variant = getDefaultVariant(),
-    theme = getDefaultTheme(),
+    variant = styleConfig.defaultVariant,
+    theme = styleConfig.defaultTheme,
     state,
     className,
     priority = false,
@@ -59,9 +59,7 @@ export const AvatarBase = forwardRef<
     "data-testid": dataTestId,
     testId = dataTestId ?? "avatar",
     ...rest
-  },
-  ref,
-) {
+  } = props;
   const [imgError, setImgError] = useState(false);
   const generatedStatusId = useId();
 
@@ -114,7 +112,7 @@ export const AvatarBase = forwardRef<
         state && classMap[state],
         classMap[shape],
         classMap[size],
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         disabled && classMap.disabled,
         (variant === "outline" || variant === "glassOutline") &&
           classMap.outline,
@@ -133,6 +131,7 @@ export const AvatarBase = forwardRef<
       onClick,
       className,
       classMap,
+      styleConfig.defaultShadow,
     ],
   );
 

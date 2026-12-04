@@ -2,13 +2,7 @@ import React, { useId } from "react";
 import { TimelineBaseProps } from "./Timeline.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
-
+import { getShadowClassName, getDefaultRounding, getDefaultVariant, getDefaultTheme } from "../../config/boreal-style-config";
 const FallbackSkeleton: TimelineBaseProps["SkeletonComponent"] = ({
   width,
   height,
@@ -24,25 +18,26 @@ const FallbackSkeleton: TimelineBaseProps["SkeletonComponent"] = ({
   />
 );
 
-const TimelineBase: React.FC<TimelineBaseProps> = ({
-  items,
-  orientation = "vertical",
-  loading = false,
-  "aria-label": ariaLabel = "Timeline",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  role = "list",
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  classMap,
-  SkeletonComponent = FallbackSkeleton,
-  className,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "timeline",
-  ...rest
-}) => {
+const TimelineBase: React.FC<TimelineBaseProps> = (props) => {
+  const {
+    items,
+    orientation = "vertical",
+    loading = false,
+    "aria-label": ariaLabel = "Timeline",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    role = "list",
+    theme = getDefaultTheme(),
+    variant = getDefaultVariant(),
+    rounding = getDefaultRounding(),
+    shadow,
+    classMap,
+    SkeletonComponent = FallbackSkeleton,
+    className,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "timeline",
+    ...rest
+  } = props;
   const generatedId = useId();
   const outerWrapper = combineClassNames(
     classMap.timeline,

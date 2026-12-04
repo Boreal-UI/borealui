@@ -11,33 +11,32 @@ import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
 import { resolveFieldPresentation } from "../../utils/fieldPresentation";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const TextInputBase = forwardRef<HTMLInputElement, TextInputBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       icon: Icon,
       label,
       labelPosition = "top",
       placeholder = "Enter text",
       password = false,
       readOnly = false,
-      theme = getDefaultTheme(),
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      theme = styleConfig.defaultTheme,
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       onChange,
       fullWidth = false,
       state,
       disabled = false,
       autoComplete,
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       invalid = false,
       helperText,
       errorMessage,
@@ -61,9 +60,7 @@ const TextInputBase = forwardRef<HTMLInputElement, TextInputBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "text-input",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -172,7 +169,7 @@ const TextInputBase = forwardRef<HTMLInputElement, TextInputBaseProps>(
             classMap.outline,
           (variant === "glass" || variant === "glassOutline") && classMap.glass,
           disabled && classMap.disabled,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           fullWidth && classMap.fullWidth,
           className,
@@ -188,7 +185,8 @@ const TextInputBase = forwardRef<HTMLInputElement, TextInputBaseProps>(
         rounding,
         fullWidth,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const inputClasses = classMap.input;
