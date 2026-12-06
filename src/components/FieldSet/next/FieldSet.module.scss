@@ -207,20 +207,27 @@
   }
 
   @each $state, $vals in theme.$states {
-    .#{$state} {
-      --fieldSet-glass-bg: #{map.get($vals, glass-bg)};
-      --fieldSet-glass-hover-bg: #{map.get($vals, glass-hover)};
-      --fieldSet-glass-border: #{map.get($vals, glass-border)};
-      --fieldSet-glass-text: #{map.get($vals, text)};
-      border-width: 2px;
-      border-color: map.get($vals, border);
+    // Validation belongs to the child controls, not the grouping surface.
+    @if $state != "error" {
+      .#{$state} {
+        --fieldSet-glass-bg: #{map.get($vals, glass-bg)};
+        --fieldSet-glass-hover-bg: #{map.get($vals, glass-hover)};
+        --fieldSet-glass-border: #{map.get($vals, glass-border)};
+        --fieldSet-glass-text: #{map.get($vals, text)};
+        border-width: 2px;
+        border-color: map.get($vals, border);
 
-      &.outline {
-        background-color: transparent;
-        box-shadow: none;
-        border: 2px solid map.get($vals, border);
+        &.outline {
+          background-color: transparent;
+          box-shadow: none;
+          border: 2px solid map.get($vals, border);
+        }
       }
     }
+  }
+
+  .error > .root > .legend {
+    color: var(--error-color);
   }
 
   .clear {

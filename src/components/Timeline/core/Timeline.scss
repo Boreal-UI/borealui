@@ -28,7 +28,7 @@
       padding-left: var(--spacing-sm);
     }
 
-    &:focus-within {
+    &:focus-visible {
       border-radius: var(--border-radius-sm);
       outline: 2px solid var(--focus-outline-color, var(--primary-color));
       outline-offset: 3px;

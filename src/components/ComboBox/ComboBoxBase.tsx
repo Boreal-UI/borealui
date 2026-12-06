@@ -351,7 +351,7 @@ export default function ComboBoxBase(props: ComboBoxBaseProps) {
       {errorMessage ? (
         <div
           id={errorId}
-          className={combineClassNames(classMap.error, errorClassName)}
+          className={combineClassNames(classMap.errorText, errorClassName)}
           role="alert"
         >
           {errorMessage}

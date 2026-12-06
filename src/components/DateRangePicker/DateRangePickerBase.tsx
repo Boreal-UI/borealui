@@ -73,7 +73,7 @@ export default function DateRangePickerBase(props: DateRangePickerBaseProps) {
         classMap.group,
         classMap[size],
         classMap[theme],
-        state && classMap[state],
+        state && state !== "error" && classMap[state],
         (variant === "outline" || variant === "glassOutline") &&
           classMap.outline,
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
@@ -128,7 +128,7 @@ export default function DateRangePickerBase(props: DateRangePickerBaseProps) {
               pickerButtonAriaLabel={startPickerButtonAriaLabel}
               aria-describedby={describedBy || undefined}
               theme={theme}
-              state={state}
+              state={errorMessage ? "error" : state}
               fullWidth
               id={`${resolvedId}-start`}
               name={name ? `${name}-start` : undefined}
@@ -168,7 +168,7 @@ export default function DateRangePickerBase(props: DateRangePickerBaseProps) {
               pickerButtonAriaLabel={endPickerButtonAriaLabel}
               aria-describedby={describedBy || undefined}
               theme={theme}
-              state={state}
+              state={errorMessage ? "error" : state}
               fullWidth
               id={`${resolvedId}-end`}
               name={name ? `${name}-end` : undefined}

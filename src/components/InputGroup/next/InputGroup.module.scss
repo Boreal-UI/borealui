@@ -115,7 +115,7 @@
     transition: var(--transition-default);
   }
 
-  .root:focus-within {
+  .root:has(> .frame > .content > :is(input, select, textarea):focus) {
     outline: 2px solid var(--focus-outline-color);
     outline-offset: 2px;
   }

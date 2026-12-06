@@ -47,7 +47,7 @@
 
     @include number-input-shared.root;
 
-    &:focus-within {
+    &:has(> .input:focus) {
       outline: 2px solid var(--focus-outline-color, var(--primary-color));
       outline-offset: 2px;
     }
@@ -247,7 +247,7 @@
       @include number-input-shared.forced-glass;
     }
 
-    .numberInput:focus-within,
+    .numberInput:has(> .input:focus),
     .controlButton:focus-visible {
       outline: 2px solid Highlight;
     }

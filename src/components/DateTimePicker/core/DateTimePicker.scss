@@ -92,7 +92,7 @@
     border-radius: inherit;
   }
 
-  .dateTimePicker_inputWrapper:focus-within {
+  .dateTimePicker_inputWrapper:has(> .dateTimePicker_input:focus) {
     outline: 2px solid var(--focus-outline-color);
     outline-offset: 2px;
   }

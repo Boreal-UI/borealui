@@ -63,7 +63,7 @@
     @include time-picker-shared.input-wrapper;
   }
 
-  .timePicker_inputWrapper:focus-within {
+  .timePicker_inputWrapper:has(> .timePicker_input:focus) {
     outline: 2px solid var(--focus-outline-color);
     outline-offset: 2px;
   }

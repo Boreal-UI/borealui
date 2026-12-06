@@ -83,7 +83,7 @@ const DummyDatePicker = React.forwardRef<
   delete inputProps.rounding;
   delete inputProps.size;
 
-  return <input ref={ref} {...inputProps} {...nativeProps} />;
+  return <input ref={ref} {...inputProps} {...nativeProps} data-state={props.state} />;
 });
 
 DummyDatePicker.displayName = "DummyDatePicker";
@@ -241,6 +241,17 @@ describe("DateRangePickerBase", () => {
     expect(startInput).toHaveAttribute("aria-invalid", "true");
     expect(endInput).toHaveAttribute("aria-invalid", "true");
   });
+
+  it.each([{ state: "error" as const }, { errorMessage: "Invalid range" }])(
+    "keeps validation styling on the date controls for %o",
+    (props) => {
+      renderDateRangePicker(props);
+      const group = screen.getByText("Start date").closest(`.${classMap.group}`);
+      expect(group).not.toHaveClass(classMap.error);
+      expect(screen.getByLabelText("Start date")).toHaveAttribute("data-state", "error");
+      expect(screen.getByLabelText("End date")).toHaveAttribute("data-state", "error");
+    },
+  );
 
   it("marks both inputs as invalid when state is errorMessage", () => {
     const { startInput, endInput } = renderDateRangePicker({

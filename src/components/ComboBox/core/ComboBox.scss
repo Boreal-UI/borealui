@@ -132,6 +132,9 @@
 
   .combobox:focus-within {
     z-index: 100;
+  }
+
+  .combobox:has(> .combobox_input:focus) {
     outline: 2px solid var(--focus-outline-color);
     outline-offset: 2px;
   }

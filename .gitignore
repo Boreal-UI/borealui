@@ -89,6 +89,8 @@ docs/chrome-devtools-audit-2026-11-14.md
 docs/chrome-devtools-fixes-2026-11-15.md
 docs/release-review-0.3.2-fixes.md
 docs/release-review-0.3.2-interactions.md
+output/
+browser/
 output/library-review/0.3.3-upstream-regressions/output-release-a11y.log
 output/library-review/0.3.3-upstream-regressions/output-release-browser-install.log
 output/library-review/0.3.3-upstream-regressions/output-release-browser.log
@@ -212,3 +214,7 @@ output/patch-types.log
 output/patch-unit.log
 output/foreground-*
 docs/semantic-foreground-upgrade.md
+__tests__/browser/fixture.tsx
+__tests__/browser/vite.config.ts
+__tests__/browser/fixture.tsx
+__tests__/browser/vite.config.ts

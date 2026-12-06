@@ -121,10 +121,8 @@
       border-radius: var(--border-radius-xs);
       min-height: 2.5em;
 
-      &:focus-visible {
-        outline: 2px solid var(--focus-outline-color, var(--primary-color));
-        outline-offset: 2px;
-        border-radius: var(--border-radius-xs);
+      &:focus {
+        outline: none;
       }
 
       @include bp.down(xs) {
@@ -194,10 +192,6 @@
           border: 2px solid map.get($props, border);
         }
 
-        .textArea_text_input:focus-visible {
-          outline: 2px solid map.get($props, border);
-          outline-offset: 2px;
-        }
       }
     }
 
@@ -304,7 +298,6 @@
       color: CanvasText;
     }
 
-    .textArea_text_input:focus-visible,
     .textArea:focus-within {
       outline: 2px solid Highlight !important;
       outline-offset: 2px !important;

@@ -70,7 +70,7 @@
     transition: var(--transition-default);
   }
 
-  .multiSelect:focus-within {
+  .multiSelect:has(> .multiSelect_trigger:focus) {
     outline: 2px solid var(--focus-outline-color, var(--primary-color));
     outline-offset: 2px;
   }
@@ -456,7 +456,7 @@
       backdrop-filter: none;
     }
 
-    .multiSelect:focus-within,
+    .multiSelect:has(> .multiSelect_trigger:focus),
     .multiSelect_clearButton:focus-visible,
     .multiSelect_option:focus-visible {
       outline: 2px solid Highlight;
