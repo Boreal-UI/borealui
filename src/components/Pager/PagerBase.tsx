@@ -1,46 +1,43 @@
 import React, { useId } from "react";
 import { ArrowLeftIcon, ArrowRightIcon } from "../../Icons";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import { BasePagerProps } from "./Pager.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const BasePager: React.FC<BasePagerProps> = ({
-  totalItems,
-  itemsPerPage,
-  currentPage,
-  serverControlled = false,
-  onPageChange,
-  className,
-  size = getDefaultSize(),
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  state,
-  "aria-label": ariaLabel = "Pagination",
-  "aria-describedby": ariaDescribedBy,
-  "aria-labelledby": ariaLabelledBy,
-  pageListAriaLabel: pageListAriaLabel = "Page list",
-  previousButtonAriaLabel = "Go to previous page",
-  nextButtonAriaLabel = "Go to next page",
-  getPageAriaLabel = (pageNumber, isActive) =>
-    isActive ? `Current page, page ${pageNumber}` : `Go to page ${pageNumber}`,
-  getLiveRegionMessage = (activePage, totalPages) =>
-    `Page ${activePage} of ${totalPages}`,
-  liveRegionAriaLive = "polite",
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "pager",
-  Button,
-  IconButton,
-  classMap,
-}) => {
+const BasePager: React.FC<BasePagerProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    totalItems,
+    itemsPerPage,
+    currentPage,
+    serverControlled = false,
+    onPageChange,
+    className,
+    size = styleConfig.defaultSize,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    state,
+    "aria-label": ariaLabel = "Pagination",
+    "aria-describedby": ariaDescribedBy,
+    "aria-labelledby": ariaLabelledBy,
+    pageListAriaLabel: pageListAriaLabel = "Page list",
+    previousButtonAriaLabel = "Go to previous page",
+    nextButtonAriaLabel = "Go to next page",
+    getPageAriaLabel = (pageNumber, isActive) =>
+      isActive ? `Current page, page ${pageNumber}` : `Go to page ${pageNumber}`,
+    getLiveRegionMessage = (activePage, totalPages) =>
+      `Page ${activePage} of ${totalPages}`,
+    liveRegionAriaLive = "polite",
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "pager",
+    Button,
+    IconButton,
+    classMap,
+  } = props;
   const generatedId = useId();
   const perPage = Math.max(1, itemsPerPage || 1);
   const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
@@ -64,7 +61,7 @@ const BasePager: React.FC<BasePagerProps> = ({
 
   const buttonBaseClass = combineClassNames(
     classMap.button,
-    getShadowClassName(classMap, theme, shadow),
+    getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
     rounding && classMap[`round${capitalize(rounding)}`],
     size && classMap[size],
   );

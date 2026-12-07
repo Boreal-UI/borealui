@@ -2,45 +2,42 @@ import React, { useMemo, useId } from "react";
 import type { BaseEmptyStateProps } from "./EmptyState.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const BaseEmptyState: React.FC<BaseEmptyStateProps> = ({
-  icon: Icon,
-  title = "Nothing Here Yet",
-  message = "There’s no content to display.",
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  size = getDefaultSize(),
-  rounding = getDefaultRounding(),
-  shadow,
-  actionLabel,
-  onActionClick,
-  className,
-  iconClassName,
-  titleClassName,
-  messageClassName,
-  actionButtonClassName,
-  id,
-  role,
-  iconDecorative = true,
-  iconAriaLabel,
-  actionAriaLabel,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "empty-state",
-  Button,
-  classMap,
-  ...rest
-}) => {
+const BaseEmptyState: React.FC<BaseEmptyStateProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    icon: Icon,
+    title = "Nothing Here Yet",
+    message = "There’s no content to display.",
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    state,
+    size = styleConfig.defaultSize,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    actionLabel,
+    onActionClick,
+    className,
+    iconClassName,
+    titleClassName,
+    messageClassName,
+    actionButtonClassName,
+    id,
+    role,
+    iconDecorative = true,
+    iconAriaLabel,
+    actionAriaLabel,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "empty-state",
+    Button,
+    classMap,
+    ...rest
+  } = props;
   const uid = useId();
 
   const titleId =
@@ -62,14 +59,14 @@ const BaseEmptyState: React.FC<BaseEmptyStateProps> = ({
         classMap[theme],
         state && classMap[state],
         classMap[size],
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         (variant === "outline" || variant === "glassOutline") &&
           classMap.outline,
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
         className,
       ),
-    [classMap, rounding, shadow, size, state, theme, variant, className],
+    [classMap, rounding, shadow, size, state, theme, variant, className, styleConfig.defaultShadow],
   );
 
   const resolvedActionAriaLabel =

@@ -3,6 +3,7 @@ import { forwardRef } from "react";
 import "./PageHeader.scss";
 import PageHeaderBase from "../PageHeaderBase";
 import { PageHeaderProps } from "../PageHeader.types";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const classes = {
   root: "pageHeader",
@@ -51,7 +52,12 @@ const classes = {
 };
 
 const PageHeader = forwardRef<HTMLElement, PageHeaderProps>((props, ref) => (
-  <PageHeaderBase {...props} ref={ref} classMap={expandClassMap(classes)} />
+  <PageHeaderBase {...useBorealStyleProps(props, {
+    "theme": "defaultTheme",
+    "variant": "defaultVariant",
+    "rounding": "defaultRounding",
+    "shadow": "defaultShadow"
+  })} ref={ref} classMap={expandClassMap(classes)} />
 ));
 
 PageHeader.displayName = "PageHeader";

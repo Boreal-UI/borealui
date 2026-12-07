@@ -124,9 +124,10 @@ export const getShadowClassName = (
   classMap: Record<string, string>,
   theme: ThemeType,
   shadow?: ShadowType,
+  defaultShadow: ShadowType = getDefaultShadow(),
 ): string | undefined => {
   const resolvedShadow =
-    shadow ?? (theme === "clear" ? undefined : getDefaultShadow());
+    shadow ?? (theme === "clear" ? undefined : defaultShadow);
 
   return resolvedShadow
     ? classMap[`shadow${capitalize(resolvedShadow)}`]

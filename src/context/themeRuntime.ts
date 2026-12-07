@@ -20,6 +20,7 @@ export type ThemeHtmlAttributes = {
 export type ThemeResolutionOptions = {
   customSchemes?: ColorScheme[];
   initialSchemeName?: string;
+  defaultSchemeName?: string;
   savedSchemeName?: string | null;
   themeCookieName?: string;
   useOnlyCustomSchemes?: boolean;
@@ -86,13 +87,14 @@ export function resolveSchemeIndex(
   {
     initialSchemeName,
     savedSchemeName,
-  }: Pick<ThemeResolutionOptions, "initialSchemeName" | "savedSchemeName">,
+    defaultSchemeName = getDefaultColorSchemeName(),
+  }: Pick<ThemeResolutionOptions, "initialSchemeName" | "savedSchemeName" | "defaultSchemeName">,
 ): number {
   const initialIndex = getSchemeIndexByName(schemes, initialSchemeName);
   const savedIndex = getSchemeIndexByName(schemes, savedSchemeName);
   const defaultIndex = getSchemeIndexByName(
     schemes,
-    getDefaultColorSchemeName(),
+    defaultSchemeName,
   );
 
   if (initialIndex !== -1) return initialIndex;
@@ -650,11 +652,11 @@ function serializeForInlineScript(value: unknown): string {
 export function getThemeInitializationScript({
   customSchemes = [],
   initialSchemeName,
+  defaultSchemeName = getDefaultColorSchemeName(),
   themeCookieName = THEME_COOKIE_NAME,
   useOnlyCustomSchemes = false,
 }: Omit<ThemeResolutionOptions, "savedSchemeName"> = {}): string {
   const schemes = getAvailableSchemes({ customSchemes, useOnlyCustomSchemes });
-  const defaultSchemeName = getDefaultColorSchemeName();
   const schemesWithVariables = schemes.map((scheme) => ({
     name: scheme.name,
     variables: buildThemeVariables(scheme),

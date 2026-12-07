@@ -2,40 +2,39 @@ import React, { useEffect, useId, useMemo, useReducer, useRef, useState } from "
 import { combineClassNames } from "../../utils/classNames";
 import type { ColorPickerBaseProps } from "./ColorPicker.types";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultShadow,
-  getDefaultSize,
-} from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const isHexColor = (color: string) => /^#[0-9a-f]{6}$/i.test(color);
 
-const ColorPickerBase: React.FC<ColorPickerBaseProps> = ({
-  label = "Choose a color",
-  colors,
-  value,
-  defaultValue = "",
-  onValueChange,
-  name,
-  disabled = false,
-  size = getDefaultSize(),
-  shadow = getDefaultShadow(),
-  shape = "round",
-  allowCustom = false,
-  required = false,
-  invalid = false,
-  helperText,
-  errorMessage,
-  customInputAriaLabel = "Custom color picker",
-  customOptionLabel = "Custom color",
-  hideLabel = false,
-  className,
-  classMap,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "color-picker",
-}) => {
+const ColorPickerBase: React.FC<ColorPickerBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    label = "Choose a color",
+    colors,
+    value,
+    defaultValue = "",
+    onValueChange,
+    name,
+    disabled = false,
+    size = styleConfig.defaultSize,
+    shadow = styleConfig.defaultShadow,
+    shape = "round",
+    allowCustom = false,
+    required = false,
+    invalid = false,
+    helperText,
+    errorMessage,
+    customInputAriaLabel = "Custom color picker",
+    customOptionLabel = "Custom color",
+    hideLabel = false,
+    className,
+    classMap,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "color-picker",
+  } = props;
   const generatedId = useId();
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   const isControlled = value !== undefined;

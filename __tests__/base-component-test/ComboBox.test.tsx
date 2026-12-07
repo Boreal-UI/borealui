@@ -50,7 +50,7 @@ const classMap = {
   description: "helperText",
   label: "label",
   helperText: "helperText",
-  errorText: "error",
+  errorText: "errorText",
 
   primary: "primary",
   secondary: "secondary",
@@ -416,6 +416,8 @@ describe("ComboBoxBase", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Selection is required.",
     );
+    expect(screen.getByRole("alert")).toHaveClass("errorText");
+    expect(screen.getByRole("alert")).not.toHaveClass("error");
     expect(screen.getByRole("alert")).toHaveAttribute(
       "id",
       "technology-errorMessage",
@@ -595,7 +597,7 @@ describe("ComboBoxBase", () => {
       "custom-helper",
     );
     expect(screen.getByRole("alert")).toHaveClass(
-      "error",
+      "errorText",
       "custom-errorMessage",
     );
   });

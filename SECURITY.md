@@ -8,7 +8,7 @@ Security fixes are applied to the latest published Boreal UI release. Consumers 
 
 Do not open a public issue for a suspected vulnerability.
 
-Use GitHub's private vulnerability reporting flow on the [Boreal UI security advisories page](https://github.com/DaveC6662/borealui/security/advisories/new). Include the affected package and version, impact, reproduction steps or a proof of concept, and any suggested remediation.
+Use GitHub's private vulnerability reporting flow on the [Boreal UI security advisories page](https://github.com/Boreal-UI/borealui/security/advisories/new). Include the affected package and version, impact, reproduction steps or a proof of concept, and any suggested remediation.
 
 You should receive an acknowledgement within 3 business days and an initial assessment within 7 business days. We will coordinate disclosure and credit with you after a fix is available. Please allow a reasonable remediation period before public disclosure.
 

@@ -3,22 +3,21 @@ import { IconButtonBaseProps } from "./IconButton.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { mergeSafeRel, sanitizeNavigationHref } from "../../utils/navigationSecurity";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const IconButtonBase = forwardRef<
   HTMLButtonElement | HTMLAnchorElement,
   IconButtonBaseProps
 >(function IconButtonBase(
-  {
+  props,
+  ref,
+) {
+  const styleConfig = useBorealStyleConfig();
+  const {
     id,
     icon: Icon,
-    theme = getDefaultTheme(),
+    theme = styleConfig.defaultTheme,
     state,
     href,
     isExternal = false,
@@ -48,10 +47,10 @@ const IconButtonBase = forwardRef<
     "aria-atomic": ariaAtomic,
     role,
     title,
-    variant = getDefaultVariant(),
-    rounding = getDefaultRounding(),
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
     shadow,
-    size = getDefaultSize(),
+    size = styleConfig.defaultSize,
     loading = false,
     type = "button",
     classMap,
@@ -60,9 +59,7 @@ const IconButtonBase = forwardRef<
     testId = dataTestId ?? "icon-button",
     tabIndex,
     ...rest
-  },
-  ref,
-) {
+  } = props;
   const needsLabel = !ariaLabel && !ariaLabelledby && !title;
   if (process.env.NODE_ENV === "development" && needsLabel) {
     console.warn(
@@ -85,7 +82,7 @@ const IconButtonBase = forwardRef<
         classMap[theme],
         state && classMap[state],
         size && classMap[size],
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         (variant === "outline" || variant === "glassOutline") &&
           classMap.outline,
@@ -93,7 +90,7 @@ const IconButtonBase = forwardRef<
         inert && classMap.disabled,
         className,
       ),
-    [classMap, theme, state, size, shadow, rounding, variant, inert, className],
+    [classMap, theme, state, size, shadow, rounding, variant, inert, className, styleConfig.defaultShadow],
   );
 
   const sharedAccessibilityProps = {

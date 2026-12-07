@@ -4,6 +4,7 @@ import "./Toolbar.scss";
 import Avatar from "../../Avatar/core/Avatar";
 import ToolbarBase from "../ToolbarBase";
 import { ToolbarProps } from "../Toolbar.types";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const classes = {
   toolbar: "toolbar",
@@ -45,7 +46,12 @@ const classes = {
 
 const Toolbar: React.FC<ToolbarProps> = (props) => (
   <ToolbarBase
-    {...props}
+    {...useBorealStyleProps(props, {
+      "theme": "defaultTheme",
+      "variant": "defaultVariant",
+      "rounding": "defaultRounding",
+      "shadow": "defaultShadow"
+    })}
     AvatarComponent={Avatar}
     classMap={expandClassMap(classes)}
   />

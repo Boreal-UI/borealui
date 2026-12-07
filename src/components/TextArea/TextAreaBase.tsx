@@ -4,32 +4,31 @@ import { TextAreaProps } from "./TextArea.types";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
 import { resolveFieldPresentation } from "../../utils/fieldPresentation";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const TextAreaBase = forwardRef<
   HTMLTextAreaElement,
   TextAreaProps & { classMap: Record<string, string> }
 >(
   (
-    {
+    componentProps,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       label,
       labelPosition = "top",
       icon: Icon,
       placeholder = "Enter text",
       readOnly = false,
       autoComplete,
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       invalid = false,
       onChange,
-      theme = getDefaultTheme(),
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      theme = styleConfig.defaultTheme,
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       state,
       resizable = true,
@@ -67,9 +66,7 @@ const TextAreaBase = forwardRef<
       style,
 
       ...props
-    },
-    ref,
-  ) => {
+    } = componentProps;
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const autoId = useId();
     const id = idProp || autoId;
@@ -93,7 +90,7 @@ const TextAreaBase = forwardRef<
             classMap.outline,
           (variant === "glass" || variant === "glassOutline") && classMap.glass,
           disabled && classMap.disabled,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -107,7 +104,8 @@ const TextAreaBase = forwardRef<
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const isError = presentation.state === "error";

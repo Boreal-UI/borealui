@@ -14,14 +14,9 @@ import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { resolvePropAlias } from "../../utils/propAliases";
 import { resolveFieldPresentation } from "../../utils/fieldPresentation";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import { BaseSelectProps } from "./Select.types";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const haveSameOptions = (
   current: BaseSelectProps["options"],
@@ -37,13 +32,17 @@ const haveSameOptions = (
 
 const BaseSelect = forwardRef<HTMLSelectElement, BaseSelectProps>(
   (
-    {
-      theme = getDefaultTheme(),
-      variant = getDefaultVariant(),
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
+      theme = styleConfig.defaultTheme,
+      variant = styleConfig.defaultVariant,
       state,
-      rounding = getDefaultRounding(),
+      rounding = styleConfig.defaultRounding,
       shadow,
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       options,
       value,
       defaultValue,
@@ -91,9 +90,7 @@ const BaseSelect = forwardRef<HTMLSelectElement, BaseSelectProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "select",
       ...nativeProps
-    },
-    ref,
-  ) => {
+    } = props;
     const resolvedLabelPosition = resolvePropAlias(labelPosition);
     const generatedId = useId();
     const selectId = id || `${generatedId}-select`;
@@ -203,7 +200,7 @@ const BaseSelect = forwardRef<HTMLSelectElement, BaseSelectProps>(
           presentation.state && classMap[presentation.state],
           (variant === "glass" || variant === "glassOutline") && classMap.glass,
           className,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           (variant === "outline" || variant === "glassOutline") &&
             classMap.outline,
@@ -219,7 +216,8 @@ const BaseSelect = forwardRef<HTMLSelectElement, BaseSelectProps>(
         shadow,
         rounding,
         disabled,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const selectClasses = useMemo(

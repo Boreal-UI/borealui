@@ -4,30 +4,29 @@ import { combineClassNames } from "../../utils/classNames";
 import { composeEventHandlers } from "../../utils/eventHandlers";
 import { capitalize } from "../../utils/capitalize";
 import { mergeSafeRel, sanitizeNavigationHref } from "../../utils/navigationSecurity";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const ButtonBase = forwardRef<
   ButtonElement,
   ButtonBaseProps
 >(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       icon: Icon,
       iconPosition = "left",
 
-      theme = getDefaultTheme(),
-      variant = getDefaultVariant(),
+      theme = styleConfig.defaultTheme,
+      variant = styleConfig.defaultVariant,
 
       state,
       onClick,
       type = "button",
-      rounding = getDefaultRounding(),
+      rounding = styleConfig.defaultRounding,
       shadow,
       children,
       className,
@@ -55,7 +54,7 @@ const ButtonBase = forwardRef<
       rel: relProp,
       as,
       isExternal = false,
-      size = getDefaultSize(),
+      size = styleConfig.defaultSize,
       loading = false,
       loadingLabel = "Loading",
       fullWidth = false,
@@ -68,9 +67,7 @@ const ButtonBase = forwardRef<
       role,
       tabIndex,
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const safeHref = sanitizeNavigationHref(href);
     const iconOnly =
       !children ||
@@ -101,7 +98,7 @@ const ButtonBase = forwardRef<
           (variant === "outline" || variant === "glassOutline") &&
             classMap.outline,
           (variant === "glass" || variant === "glassOutline") && classMap.glass,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           fullWidth && classMap.fullWidth,
           wrapLabel && classMap.wrapLabel,
@@ -122,7 +119,8 @@ const ButtonBase = forwardRef<
         iconPosition,
         className,
         classMap,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const iconElement = Icon ? (

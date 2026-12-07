@@ -9,8 +9,16 @@ const configure = async (page: Page, config: Record<string, unknown>) => {
 };
 const data = (page: Page) => page.getByTestId("contract-form").evaluate(
   node => Array.from(new FormData(node as HTMLFormElement).entries()));
-const resolve = (page: Page, query: string, result: string[] | null) =>
-  page.evaluate(({ query, result }) => window.resolveTags(query, result), { query, result });
+const waitForTagRequest = async (page: Page, query: string) => {
+  await expect.poll(
+    () => page.evaluate(query => window.hasPendingTagRequest(query), query),
+    { message: `Suggestion request for ${query} should have started` },
+  ).toBe(true);
+};
+const resolve = async (page: Page, query: string, result: string[] | null) => {
+  await waitForTagRequest(page, query);
+  await page.evaluate(({ query, result }) => window.resolveTags(query, result), { query, result });
+};
 const drop = (page: Page, name = "photo.png", type = "image/png") =>
   page.getByTestId("file-upload-wrapper").evaluate((node, { name, type }) => {
     const transfer = new DataTransfer();
@@ -26,22 +34,26 @@ for (const variant of ["core", "next"]) {
   };
   test.describe(variant + " control contracts", () => {
     test("1: current-query suggestions, dismissal, rejection and latest response", async ({ page }) => {
-      await open(page, "tags");
+      await open(page, "tags", { debounce: 25 });
       const input = page.getByRole("combobox");
       await input.fill("alpha"); await resolve(page, "alpha", ["Alpha result"]);
       await expect(page.getByRole("option")).toHaveText("Alpha result");
       await input.fill("beta");
       await expect(page.getByRole("option")).toHaveCount(0);
       await expect(input).not.toHaveAttribute("aria-activedescendant");
+      await waitForTagRequest(page, "beta");
       await input.press("Enter");
       await expect(page.getByTestId("events")).toHaveText('[["beta"]]');
       await resolve(page, "beta", ["Beta result"]);
       await expect(input).toHaveAttribute("aria-expanded", "false");
-      await input.fill("gamma"); await input.press("Escape"); await resolve(page, "gamma", ["Gamma"]);
+      // Exercise late responses to requests that actually started before dismissal.
+      await input.fill("gamma"); await waitForTagRequest(page, "gamma");
+      await input.press("Escape"); await resolve(page, "gamma", ["Gamma"]);
       await expect(page.getByRole("option")).toHaveCount(0);
-      await input.fill("blur"); await page.getByRole("button", { name: "After", exact: true }).focus();
+      await input.fill("blur"); await waitForTagRequest(page, "blur");
+      await page.getByRole("button", { name: "After", exact: true }).focus();
       await resolve(page, "blur", ["Blur"]); await expect(page.getByRole("option")).toHaveCount(0);
-      await input.fill("old"); await input.fill("new");
+      await input.fill("old"); await waitForTagRequest(page, "old"); await input.fill("new");
       await resolve(page, "new", ["New"]); await resolve(page, "old", ["Old"]);
       await expect(page.getByRole("option")).toHaveText("New");
       const active = await input.getAttribute("aria-activedescendant");
@@ -60,6 +72,7 @@ for (const variant of ["core", "next"]) {
       await input.fill("alpha"); await page.clock.runFor(101); await resolve(page, "alpha", ["Alpha"]);
       await input.fill("beta"); await expect(page.getByRole("option")).toHaveCount(0);
       await input.press("Escape"); await page.clock.runFor(101);
+      expect(await page.evaluate(() => window.hasPendingTagRequest("beta"))).toBe(false);
       await expect(input).toHaveAttribute("aria-expanded", "false");
       await input.fill("日本");
       await input.dispatchEvent("compositionstart");
@@ -235,6 +248,8 @@ for (const variant of ["core", "next"]) {
       await header.focus(); await page.keyboard.press("Tab");
       await expect(page.getByRole("button", { name: "Submit", exact: true })).toBeFocused();
       await header.click(); const inside = page.getByRole("button", { name: "Inside section" });
+      // Lazy content mounts after expansion; wait for it before testing Tab order.
+      await expect(inside).toBeVisible();
       await header.focus(); await page.keyboard.press("Tab"); await expect(inside).toBeFocused();
       await configure(page, { expanded: false }); await expect(header).toBeFocused();
       await expect(page.getByRole("region")).toHaveCount(0);

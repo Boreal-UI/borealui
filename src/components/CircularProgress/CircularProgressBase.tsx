@@ -6,12 +6,8 @@ import {
   formatDefaultValue,
   formatValueText,
 } from "../../utils/chartUtils";
-import {
-  getDefaultVariant,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const getColor = (percent: number): string => {
   if (percent <= 0) return "var(--background-color)";
@@ -20,30 +16,32 @@ const getColor = (percent: number): string => {
   return "var(--success-color)";
 };
 
-const CircularProgressBase: React.FC<CircularProgressBaseProps> = ({
-  value,
-  units,
-  min = 0,
-  max = 100,
-  label = "Progress",
-  shadow,
-  showRaw = false,
-  size = getDefaultSize(),
-  theme = getDefaultTheme(),
-  state,
-  variant = getDefaultVariant(),
-  className,
-  classMap,
-  decorative = false,
-  announceInnerValue = false,
-  ariaValueText,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "circular-progress",
-  ...rest
-}) => {
+const CircularProgressBase: React.FC<CircularProgressBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    value,
+    units,
+    min = 0,
+    max = 100,
+    label = "Progress",
+    shadow,
+    showRaw = false,
+    size = styleConfig.defaultSize,
+    theme = styleConfig.defaultTheme,
+    state,
+    variant = styleConfig.defaultVariant,
+    className,
+    classMap,
+    decorative = false,
+    announceInnerValue = false,
+    ariaValueText,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "circular-progress",
+    ...rest
+  } = props;
   const range = Math.max(0, max - min);
   const clamped = Math.min(max, Math.max(min, value));
   const percent = range === 0 ? 0 : ((clamped - min) / range) * 100;
@@ -71,10 +69,10 @@ const CircularProgressBase: React.FC<CircularProgressBaseProps> = ({
         classMap[size],
         state && classMap[state],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         className,
       ),
-    [classMap, theme, size, state, variant, shadow, className],
+    [classMap, theme, size, state, variant, shadow, className, styleConfig.defaultShadow],
   );
 
   const clampedText = formatDefaultValue(clamped);

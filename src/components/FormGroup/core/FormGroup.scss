@@ -67,7 +67,8 @@
         width: 100%;
       }
 
-      &_form_error {
+      // Composed fields own their error styling; only style bare controls here.
+      &_form_error > :is(input, select, textarea) {
         border: 1px solid var(--error-color);
       }
     }
@@ -184,7 +185,7 @@
       color: CanvasText;
     }
 
-    .form_group_input_field_form_error {
+    .form_group_input_field_form_error > :is(input, select, textarea) {
       border-color: Highlight !important;
     }
   }

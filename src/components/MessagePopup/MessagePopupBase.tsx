@@ -4,45 +4,44 @@ import { CloseIcon } from "../../Icons";
 import { BaseMessagePopupProps } from "./MessagePopup.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultRounding,
-  getDefaultShadow,
-} from "../../config/boreal-style-config";
 import { useModalLayer } from "../../hooks/useModalLayer";
 import { usePortalHost } from "../../hooks/usePortalHost";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const BaseMessagePopup: React.FC<BaseMessagePopupProps> = ({
-  message,
-  title,
-  onClose,
-  onConfirm,
-  onCancel,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
-  className,
-  contentClassName,
-  headerClassName,
-  titleClassName,
-  closeButtonClassName,
-  bodyClassName,
-  messageClassName,
-  actionsClassName,
-  confirmButtonClassName,
-  cancelButtonClassName,
-  rounding = getDefaultRounding(),
-  shadow = getDefaultShadow(),
-  dialogRole = "dialog",
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-live": ariaLive,
-  "aria-label-close-button": ariaLabelCloseButton = "Close",
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "message-popup",
-  Button,
-  IconButton,
-  classMap,
-}) => {
+const BaseMessagePopup: React.FC<BaseMessagePopupProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    message,
+    title,
+    onClose,
+    onConfirm,
+    onCancel,
+    confirmText = "Confirm",
+    cancelText = "Cancel",
+    className,
+    contentClassName,
+    headerClassName,
+    titleClassName,
+    closeButtonClassName,
+    bodyClassName,
+    messageClassName,
+    actionsClassName,
+    confirmButtonClassName,
+    cancelButtonClassName,
+    rounding = styleConfig.defaultRounding,
+    shadow = styleConfig.defaultShadow,
+    dialogRole = "dialog",
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-live": ariaLive,
+    "aria-label-close-button": ariaLabelCloseButton = "Close",
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "message-popup",
+    Button,
+    IconButton,
+    classMap,
+  } = props;
   const uid = useId();
   const titleId = `${uid}-title`;
   const messageId = `${uid}-message`;

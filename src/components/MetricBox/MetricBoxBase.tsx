@@ -2,47 +2,44 @@ import React, { useMemo, useId } from "react";
 import { BaseMetricBoxProps } from "./MetricBox.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const BaseMetricBox: React.FC<BaseMetricBoxProps> = ({
-  title,
-  value,
-  units,
-  icon: Icon,
-  subtext,
-  loading = false,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  shadow,
-  rounding = getDefaultRounding(),
-  state,
-  align = "center",
-  size = getDefaultSize(),
-  className,
-  iconClassName,
-  contentClassName,
-  titleClassName,
-  valueClassName,
-  subtextClassName,
-  role,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-live": ariaLive,
-  "aria-atomic": ariaAtomic,
-  decorativeIcon = true,
-  iconAriaLabel,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "metric-box",
-  classMap,
-  SkeletonComponent,
-}) => {
+const BaseMetricBox: React.FC<BaseMetricBoxProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    title,
+    value,
+    units,
+    icon: Icon,
+    subtext,
+    loading = false,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    shadow,
+    rounding = styleConfig.defaultRounding,
+    state,
+    align = "center",
+    size = styleConfig.defaultSize,
+    className,
+    iconClassName,
+    contentClassName,
+    titleClassName,
+    valueClassName,
+    subtextClassName,
+    role,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-live": ariaLive,
+    "aria-atomic": ariaAtomic,
+    decorativeIcon = true,
+    iconAriaLabel,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "metric-box",
+    classMap,
+    SkeletonComponent,
+  } = props;
   const uid = useId();
 
   const titleId = title ? `${testId}-title-${uid}` : undefined;
@@ -62,7 +59,7 @@ const BaseMetricBox: React.FC<BaseMetricBoxProps> = ({
         ],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
         loading && classMap.loading,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         className,
       ),
@@ -77,6 +74,7 @@ const BaseMetricBox: React.FC<BaseMetricBoxProps> = ({
       shadow,
       rounding,
       className,
+      styleConfig.defaultShadow,
     ],
   );
 

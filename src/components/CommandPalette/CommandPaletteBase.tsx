@@ -15,56 +15,54 @@ import type {
   CommandItem,
 } from "./CommandPalette.types";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import { useModalLayer } from "../../hooks/useModalLayer";
 import { usePortalHost } from "../../hooks/usePortalHost";
 import { getFocusableElements } from "../../utils/modalLayerManager";
 import { composeEventHandlers } from "../../utils/eventHandlers";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const CommandPaletteBase: React.FC<CommandPaletteBaseProps> = ({
-  commands,
-  placeholder = "Search...",
-  open,
-  onClose,
-  asyncSearch,
-  debounceMs = 300,
-  theme = getDefaultTheme(),
-  rounding = getDefaultRounding(),
-  shadow,
-  state,
-  variant = getDefaultVariant(),
-  classMap,
-  TextInputComponent,
-  inputAriaLabel,
-  inputAriaLabelledBy,
-  inputAriaDescribedBy,
-  inputLabel,
-  inputId,
-  listboxId,
-  paletteId,
-  listAriaLabel = "Command suggestions",
-  emptyMessage = "No matching results",
-  resultsAnnouncement = "results available",
-  modal = true,
-  trapFocus = false,
-  restoreFocusOnClose = true,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-controls": ariaControls,
-  "aria-expanded": ariaExpanded,
-  "aria-activedescendant": ariaActiveDescendant,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "command-palette",
-  className,
-  onKeyDown,
-  ...rest
-}) => {
+const CommandPaletteBase: React.FC<CommandPaletteBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    commands,
+    placeholder = "Search...",
+    open,
+    onClose,
+    asyncSearch,
+    debounceMs = 300,
+    theme = styleConfig.defaultTheme,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    state,
+    variant = styleConfig.defaultVariant,
+    classMap,
+    TextInputComponent,
+    inputAriaLabel,
+    inputAriaLabelledBy,
+    inputAriaDescribedBy,
+    inputLabel,
+    inputId,
+    listboxId,
+    paletteId,
+    listAriaLabel = "Command suggestions",
+    emptyMessage = "No matching results",
+    resultsAnnouncement = "results available",
+    modal = true,
+    trapFocus = false,
+    restoreFocusOnClose = true,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-controls": ariaControls,
+    "aria-expanded": ariaExpanded,
+    "aria-activedescendant": ariaActiveDescendant,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "command-palette",
+    className,
+    onKeyDown,
+    ...rest
+  } = props;
   const reactId = useId();
   const resolvedPaletteId = paletteId ?? `${testId}-${reactId}-dialog`;
   const resolvedInputId = inputId ?? `${testId}-${reactId}-input`;
@@ -395,7 +393,7 @@ const CommandPaletteBase: React.FC<CommandPaletteBaseProps> = ({
           classMap.command_palette,
           classMap[theme],
           state && classMap[state],
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           (variant === "glass" || variant === "glassOutline") && classMap.glass,
           className,

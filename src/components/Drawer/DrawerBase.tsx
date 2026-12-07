@@ -1,46 +1,44 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import { DrawerBaseProps } from "./Drawer.types";
 import { useModalLayer } from "../../hooks/useModalLayer";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-export default function DrawerBase({
-  open = false,
-  onClose,
-  children,
-  title,
-  header,
-  footer,
-  placement = "right",
-  closeOnOverlayClick = true,
-  closeOnEscape = true,
-  theme = getDefaultTheme(),
-  state,
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  className,
-  overlayClassName,
-  panelClassName,
-  headerClassName,
-  titleClassName,
-  bodyClassName,
-  footerClassName,
-  closeButtonClassName,
-  closeButtonAriaLabel = "Close drawer",
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  testId,
-  "data-testid": dataTestId,
-  classMap,
-}: DrawerBaseProps) {
+export default function DrawerBase(props: DrawerBaseProps) {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    open = false,
+    onClose,
+    children,
+    title,
+    header,
+    footer,
+    placement = "right",
+    closeOnOverlayClick = true,
+    closeOnEscape = true,
+    theme = styleConfig.defaultTheme,
+    state,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    className,
+    overlayClassName,
+    panelClassName,
+    headerClassName,
+    titleClassName,
+    bodyClassName,
+    footerClassName,
+    closeButtonClassName,
+    closeButtonAriaLabel = "Close drawer",
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    testId,
+    "data-testid": dataTestId,
+    classMap,
+  } = props;
   const resolvedTestId = testId ?? dataTestId ?? "drawer";
   const generatedTitleId = useId();
   const titleId = ariaLabelledBy ?? (title ? generatedTitleId : undefined);
@@ -90,12 +88,12 @@ export default function DrawerBase({
         classMap.panel,
         classMap[theme],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         state && classMap[state],
         panelClassName,
       ),
-    [classMap, theme, variant, shadow, rounding, panelClassName, state],
+    [classMap, theme, variant, shadow, rounding, panelClassName, state, styleConfig.defaultShadow],
   );
 
   if (!isRendered) return null;

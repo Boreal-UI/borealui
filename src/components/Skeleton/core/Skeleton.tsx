@@ -3,6 +3,7 @@ import React from "react";
 import "./Skeleton.scss";
 import SkeletonBase from "../SkeletonBase";
 import { SkeletonProps } from "../Skeleton.types";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const classes = {
   skeleton: "skeleton_loader",
@@ -22,7 +23,10 @@ const classes = {
 const SkeletonLoader: React.FC<SkeletonProps> = (props) => {
   return (
     <SkeletonBase
-      {...props}
+      {...useBorealStyleProps(props, {
+        "rounding": "defaultRounding",
+        "shadow": "defaultShadow"
+      })}
       className={props.className}
       classMap={expandClassMap(classes)}
     />

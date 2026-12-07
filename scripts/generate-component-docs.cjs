@@ -113,7 +113,19 @@ const knownDefaultAccessors = new Map([
 ]);
 
 function formatDefaultValue(initializerText) {
-  const normalized = normalizeWhitespace(initializerText);
+  const scopedAccessors = {
+    defaultTheme: "getDefaultTheme()",
+    defaultRounding: "getDefaultRounding()",
+    defaultShadow: "getDefaultShadow()",
+    defaultSize: "getDefaultSize()",
+    defaultVariant: "getDefaultVariant()",
+    defaultBorderWidth: "getDefaultBorder()",
+    defaultColorSchemeName: "getDefaultColorSchemeName()",
+  };
+  const text = normalizeWhitespace(initializerText);
+  const normalized = text.startsWith("styleConfig.")
+    ? scopedAccessors[text.slice("styleConfig.".length)] ?? text
+    : text;
   return knownDefaultAccessors.get(normalized) ?? normalized;
 }
 

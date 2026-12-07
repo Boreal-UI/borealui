@@ -31,6 +31,7 @@ declare global {
   interface Window {
     controlConfig: (config: Config) => void;
     resolveTags: (query: string, result: string[] | null) => void;
+    hasPendingTagRequest: (query: string) => boolean;
     toastAction: (action: string) => void;
   }
 }
@@ -65,6 +66,7 @@ export function ControlContracts() {
   const record = (value: unknown) => setEvents(old => [...old, value]);
   useEffect(() => {
     window.controlConfig = change => setConfig(old => ({ ...old, ...change }));
+    window.hasPendingTagRequest = key => pending.has(key);
     window.resolveTags = (key, result) => {
       const request = pending.get(key);
       if (!request) throw new Error("No request for " + key);

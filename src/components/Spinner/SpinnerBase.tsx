@@ -1,32 +1,31 @@
 import React, { useMemo, useId } from "react";
 import { SpinnerProps } from "./Spinner.types";
 import { combineClassNames } from "../../utils/classNames";
-import {
-  getDefaultVariant,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const SpinnerBase: React.FC<
   SpinnerProps & { classMap: Record<string, string> }
-> = ({
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  size = 50,
-  shadow,
-  className,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "spinner",
-  label,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-live": ariaLive = "polite",
-  "aria-busy": ariaBusy = true,
-  role = "status",
-  classMap,
-}) => {
+> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    state,
+    size = 50,
+    shadow,
+    className,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "spinner",
+    label,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-live": ariaLive = "polite",
+    "aria-busy": ariaBusy = true,
+    role = "status",
+    classMap,
+  } = props;
   const uid = useId();
   const spinnerSize = `${size}px`;
   const strokeWidth = `${Math.max(2, Math.floor(size / 12))}px`;
@@ -53,9 +52,9 @@ const SpinnerBase: React.FC<
     () =>
       combineClassNames(
         classMap.shadowElement,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
       ),
-    [classMap, theme, shadow],
+    [classMap, theme, shadow, styleConfig.defaultShadow],
   );
 
   const accessibleNameProps = ariaLabelledBy

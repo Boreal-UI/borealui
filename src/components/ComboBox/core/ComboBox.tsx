@@ -23,6 +23,7 @@ const classes = {
   status: "combobox_status",
   helperText: "combobox_helper_text",
   errorMessage: "combobox_error_text",
+  errorText: "combobox_error_text",
   disabled: "combobox_disabled",
   labelTop: "combobox_label_top",
   labelBottom: "combobox_label_bottom",

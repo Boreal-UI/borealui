@@ -1,57 +1,54 @@
 import { useId, useMemo } from "react";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getDefaultSize,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import {
   DateInputChange,
   DateRangePickerBaseProps,
 } from "./DateRangePicker.types";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-export default function DateRangePickerBase({
-  value,
-  onChange,
-  label,
-  startLabel = "Start date",
-  endLabel = "End date",
-  startInputProps,
-  endInputProps,
-  startPickerButtonAriaLabel,
-  endPickerButtonAriaLabel,
-  labelPosition = "top",
-  min,
-  max,
-  disabled = false,
-  required = false,
-  name,
-  id,
-  helperText,
-  DatePickerComponent,
-  errorMessage,
-  theme = getDefaultTheme(),
-  state,
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  size = getDefaultSize(),
-  className,
-  labelClassName,
-  groupClassName,
-  inputClassName,
-  helperTextClassName,
-  errorClassName,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  testId,
-  "data-testid": dataTestId,
-  classMap,
-}: DateRangePickerBaseProps) {
+export default function DateRangePickerBase(props: DateRangePickerBaseProps) {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    value,
+    onChange,
+    label,
+    startLabel = "Start date",
+    endLabel = "End date",
+    startInputProps,
+    endInputProps,
+    startPickerButtonAriaLabel,
+    endPickerButtonAriaLabel,
+    labelPosition = "top",
+    min,
+    max,
+    disabled = false,
+    required = false,
+    name,
+    id,
+    helperText,
+    DatePickerComponent,
+    errorMessage,
+    theme = styleConfig.defaultTheme,
+    state,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    size = styleConfig.defaultSize,
+    className,
+    labelClassName,
+    groupClassName,
+    inputClassName,
+    helperTextClassName,
+    errorClassName,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    testId,
+    "data-testid": dataTestId,
+    classMap,
+  } = props;
   const generatedId = useId();
   const resolvedId = id ?? `${generatedId}-date-range`;
   const resolvedTestId = testId ?? dataTestId ?? "date-range-picker";
@@ -76,11 +73,11 @@ export default function DateRangePickerBase({
         classMap.group,
         classMap[size],
         classMap[theme],
-        state && classMap[state],
+        state && state !== "error" && classMap[state],
         (variant === "outline" || variant === "glassOutline") &&
           classMap.outline,
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         disabled && classMap.disabled,
         groupClassName,
@@ -95,6 +92,7 @@ export default function DateRangePickerBase({
       rounding,
       disabled,
       groupClassName,
+      styleConfig.defaultShadow,
     ],
   );
 
@@ -130,7 +128,7 @@ export default function DateRangePickerBase({
               pickerButtonAriaLabel={startPickerButtonAriaLabel}
               aria-describedby={describedBy || undefined}
               theme={theme}
-              state={state}
+              state={errorMessage ? "error" : state}
               fullWidth
               id={`${resolvedId}-start`}
               name={name ? `${name}-start` : undefined}
@@ -170,7 +168,7 @@ export default function DateRangePickerBase({
               pickerButtonAriaLabel={endPickerButtonAriaLabel}
               aria-describedby={describedBy || undefined}
               theme={theme}
-              state={state}
+              state={errorMessage ? "error" : state}
               fullWidth
               id={`${resolvedId}-end`}
               name={name ? `${name}-end` : undefined}

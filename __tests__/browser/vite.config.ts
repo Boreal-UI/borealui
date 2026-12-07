@@ -17,4 +17,5 @@ export default defineConfig({ plugins: [react(), {
   },
 }], resolve: { alias: {
   "@": path.resolve("src"), "next/link": path.resolve("__tests__/browser/link.tsx"), "next/navigation": path.resolve("__tests__/browser/navigation.ts"),
+  "next/image": path.resolve("__tests__/browser/image.tsx"),
 } }, server: { host: "127.0.0.1", port: 4178, strictPort: true } });

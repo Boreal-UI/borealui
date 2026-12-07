@@ -3,6 +3,7 @@ import React from "react";
 import BaseProgressBar from "../ProgressBarBase";
 import "./ProgressBar.scss";
 import { ProgressBarProps } from "../ProgressBar.types";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const classes = {
   layout: "progress_layout",
@@ -57,7 +58,13 @@ const classes = {
 };
 
 const ProgressBar: React.FC<ProgressBarProps> = (props) => {
-  return <BaseProgressBar {...props} classMap={expandClassMap(classes)} />;
+  return <BaseProgressBar {...useBorealStyleProps(props, {
+    "theme": "defaultTheme",
+    "variant": "defaultVariant",
+    "size": "defaultSize",
+    "rounding": "defaultRounding",
+    "shadow": "defaultShadow"
+  })} classMap={expandClassMap(classes)} />;
 };
 ProgressBar.displayName = "ProgressBar";
 export default ProgressBar;

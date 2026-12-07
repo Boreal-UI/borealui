@@ -1,6 +1,6 @@
 {
   "name": "@boreal-ui/next",
-  "version": "0.3.81",
+  "version": "0.3.82",
   "readme": "README.md",
   "description": "Accessible, themeable Boreal UI components for Next.js app-router projects.",
   "keywords": [
@@ -17,11 +17,11 @@
   ],
   "homepage": "https://www.borealui.ca",
   "bugs": {
-    "url": "https://github.com/DaveC6662/borealui/issues"
+    "url": "https://github.com/Boreal-UI/borealui/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DaveC6662/borealui.git",
+    "url": "git+https://github.com/Boreal-UI/borealui.git",
     "directory": "packages/next"
   },
   "author": "Davin Chiupka",
@@ -49,7 +49,7 @@
     "react-dom": ">=18.2.0"
   },
   "dependencies": {
-    "@boreal-ui/types": "0.3.81",
+    "@boreal-ui/types": "0.3.82",
     "htmlparser2": "^10.1.0",
     "sanitize-html": "^2.17.5"
   },

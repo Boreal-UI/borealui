@@ -2,16 +2,16 @@ import { CSSProperties, forwardRef, useMemo } from "react";
 import { AppShellBaseProps } from "./AppShell.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const AppShellBase = forwardRef<HTMLDivElement, AppShellBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       header,
       label,
       sidebar,
@@ -22,10 +22,10 @@ const AppShellBase = forwardRef<HTMLDivElement, AppShellBaseProps>(
       sidebarWidth = "16rem",
       asideWidth = "18rem",
       stickyHeader = false,
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       disabled = false,
       loading = false,
@@ -39,9 +39,7 @@ const AppShellBase = forwardRef<HTMLDivElement, AppShellBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "app-shell",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const rootClass = useMemo(
       () =>
         combineClassNames(
@@ -55,7 +53,7 @@ const AppShellBase = forwardRef<HTMLDivElement, AppShellBaseProps>(
           loading && classMap.loading,
           sidebarCollapsed && classMap.sidebarCollapsed,
           stickyHeader && classMap.stickyHeader,
-          getShadowClassName(classMap, theme, shadow),
+          getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
           rounding && classMap[`round${capitalize(rounding)}`],
           className,
         ),
@@ -71,7 +69,8 @@ const AppShellBase = forwardRef<HTMLDivElement, AppShellBaseProps>(
         shadow,
         rounding,
         className,
-      ],
+          styleConfig.defaultShadow,
+        ],
     );
 
     const shellStyle = {

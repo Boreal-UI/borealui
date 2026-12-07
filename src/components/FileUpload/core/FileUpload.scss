@@ -40,8 +40,7 @@
       background-color: var(--background-color-lighter);
     }
 
-    &:focus-visible,
-    &:focus-within {
+    &:focus-visible {
       outline: 2px solid var(--focus-outline-color, var(--primary-color));
       outline-offset: 3px;
     }
@@ -284,8 +283,7 @@
       outline-color: Highlight;
     }
 
-    .file_upload:focus-visible,
-    .file_upload:focus-within {
+    .file_upload:focus-visible {
       outline: 2px solid Highlight;
       outline-offset: 3px;
     }

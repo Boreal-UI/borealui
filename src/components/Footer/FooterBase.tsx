@@ -6,88 +6,86 @@ import {
   LogoSource,
 } from "./Footer.types";
 import { combineClassNames } from "../../utils/classNames";
-import {
-  getDefaultVariant,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
 import { capitalize } from "@/utils/capitalize";
 import { resolvePropAlias } from "@/utils/propAliases";
 import { mergeSafeRel, sanitizeNavigationHref } from "@/utils/navigationSecurity";
+import { getDefaultVariant, getDefaultTheme } from "../../config/boreal-style-config";
 
 const slugify = (value: string) =>
   value.toLowerCase().trim().replace(/\s+/g, "-");
 
-const FooterBase: React.FC<BaseFooterProps> = ({
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  attachment = "static",
-  shadow = "none",
-  rounding = "none",
-  layout = "inline",
-  className,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "footer",
+const FooterBase: React.FC<BaseFooterProps> = (props) => {
+  const {
+    theme = getDefaultTheme(),
+    variant = getDefaultVariant(),
+    attachment = "static",
+    shadow = "none",
+    rounding = "none",
+    layout = "inline",
+    className,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "footer",
 
-  copyright,
-  copyrightInBottom,
-  links = [],
-  sections,
-  logo,
-  brandTitle,
-  brandDescription,
-  brandHref,
-  brandTarget,
-  brandRel,
+    copyright,
+    copyrightInBottom,
+    links = [],
+    sections,
+    logo,
+    brandTitle,
+    brandDescription,
+    brandHref,
+    brandTarget,
+    brandRel,
 
-  socialLinks = [],
-  showThemeSelect = false,
-  themeSelectLabel = "Theme",
-  bottomEnd,
+    socialLinks = [],
+    showThemeSelect = false,
+    themeSelectLabel = "Theme",
+    bottomEnd,
 
-  contentClassName,
-  leftClassName,
-  linksClassName,
-  linkClassName,
-  logoClassName,
-  socialClassName,
-  themeToggleClassName,
+    contentClassName,
+    leftClassName,
+    linksClassName,
+    linkClassName,
+    logoClassName,
+    socialClassName,
+    themeToggleClassName,
 
-  brandClassName,
-  brandLinkClassName,
-  brandTitleClassName,
-  brandDescriptionClassName,
+    brandClassName,
+    brandLinkClassName,
+    brandTitleClassName,
+    brandDescriptionClassName,
 
-  sectionsClassName,
-  sectionTitleClassName,
-  actionsClassName,
-  actionGroupClassName,
+    sectionsClassName,
+    sectionTitleClassName,
+    actionsClassName,
+    actionGroupClassName,
 
-  bottomClassName,
-  bottomCopyrightClassName,
-  bottomEndClassName,
-  copyrightClassName,
+    bottomClassName,
+    bottomCopyrightClassName,
+    bottomEndClassName,
+    copyrightClassName,
 
-  IconButton,
-  ImageComponent = "img",
-  ThemeSelect,
-  classMap,
-  LinkWrapper = ({ href, children, ...rest }) => (
-    <a href={href} {...rest}>
-      {children}
-    </a>
-  ),
+    IconButton,
+    ImageComponent = "img",
+    ThemeSelect,
+    classMap,
+    LinkWrapper = ({ href, children, ...rest }) => (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    ),
 
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  navAriaLabel = "Footer site links",
-  socialNavAriaLabel = "Social media",
-  themeSelectAriaLabel = "Theme selector",
-  logoAriaLabel = "Logo",
-  logoDecorative = false,
-  labelId,
-  ...rest
-}) => {
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    navAriaLabel = "Footer site links",
+    socialNavAriaLabel = "Social media",
+    themeSelectAriaLabel = "Theme selector",
+    logoAriaLabel = "Logo",
+    logoDecorative = false,
+    labelId,
+    ...rest
+  } = props;
   const resolvedAttachment = resolvePropAlias(attachment);
 
   const footerClass = combineClassNames(

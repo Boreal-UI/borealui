@@ -1,6 +1,6 @@
 {
   "name": "@boreal-ui/cli",
-  "version": "0.3.81",
+  "version": "0.3.82",
   "readme": "README.md",
   "description": "Command-line setup assistant for adding Boreal UI to React and Next.js apps.",
   "keywords": [
@@ -15,11 +15,11 @@
   ],
   "homepage": "https://www.borealui.ca",
   "bugs": {
-    "url": "https://github.com/DaveC6662/borealui/issues"
+    "url": "https://github.com/Boreal-UI/borealui/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DaveC6662/borealui.git",
+    "url": "git+https://github.com/Boreal-UI/borealui.git",
     "directory": "packages/cli"
   },
   "author": "Davin Chiupka",

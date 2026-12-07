@@ -1,6 +1,6 @@
 {
   "name": "@boreal-ui/docs",
-  "version": "0.3.81",
+  "version": "0.3.82",
   "readme": "README.md",
   "description": "Generated component documentation metadata for Boreal UI tooling and websites.",
   "keywords": [
@@ -13,11 +13,11 @@
   ],
   "homepage": "https://www.borealui.ca",
   "bugs": {
-    "url": "https://github.com/DaveC6662/borealui/issues"
+    "url": "https://github.com/Boreal-UI/borealui/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DaveC6662/borealui.git",
+    "url": "git+https://github.com/Boreal-UI/borealui.git",
     "directory": "packages/docs"
   },
   "author": "Davin Chiupka",

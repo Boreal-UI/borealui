@@ -2,13 +2,9 @@ import React, { useMemo } from "react";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { mergeSafeRel, sanitizeNavigationHref } from "../../utils/navigationSecurity";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import { BaseNavBarProps } from "./NavBar.types";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const slugify = (s: string) =>
   s
@@ -17,30 +13,32 @@ const slugify = (s: string) =>
     .replace(/\s+/g, "-")
     .replace(/[^a-z0-9]/g, "");
 
-const BaseNavBar: React.FC<BaseNavBarProps> = ({
-  items,
-  LinkWrapper,
-  classMap,
-  isItemActive,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  rounding = getDefaultRounding(),
-  shadow,
-  className,
-  listClassName,
-  listItemClassName,
-  itemClassName,
-  linkContentClassName,
-  iconClassName,
-  labelClassName,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "nav-bar",
-  "aria-label": ariaLabel = "Main navigation",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  listAriaLabel: listAriaLabel = "Main navigation items",
-  getItemAriaLabel,
-}) => {
+const BaseNavBar: React.FC<BaseNavBarProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    items,
+    LinkWrapper,
+    classMap,
+    isItemActive,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    className,
+    listClassName,
+    listItemClassName,
+    itemClassName,
+    linkContentClassName,
+    iconClassName,
+    labelClassName,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "nav-bar",
+    "aria-label": ariaLabel = "Main navigation",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    listAriaLabel: listAriaLabel = "Main navigation items",
+    getItemAriaLabel,
+  } = props;
   const wrapperClass = useMemo(
     () =>
       combineClassNames(
@@ -56,11 +54,11 @@ const BaseNavBar: React.FC<BaseNavBarProps> = ({
     () =>
       combineClassNames(
         classMap.item,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         itemClassName,
       ),
-    [classMap, theme, shadow, rounding, itemClassName],
+    [classMap, theme, shadow, rounding, itemClassName, styleConfig.defaultShadow],
   );
 
   return (

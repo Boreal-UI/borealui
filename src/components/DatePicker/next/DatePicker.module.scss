@@ -87,7 +87,7 @@
     border-radius: inherit;
   }
 
-  .inputWrapper:focus-within {
+  .inputWrapper:has(> .input:focus) {
     outline: 2px solid var(--focus-outline-color);
     outline-offset: 2px;
   }

@@ -10,53 +10,50 @@ import React, {
 import { AccordionProps } from "./Accordion.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 export interface AccordionBaseProps extends AccordionProps {
   classMap: Record<string, string>;
 }
 
-export const AccordionBase: React.FC<AccordionBaseProps> = ({
-  title,
-  id,
-  children,
-  lazyLoad = false,
-  iconPosition = "right",
-  disableCollapse: preventCollapse = false,
-  loading,
-  asyncContent = false,
-  rounding = getDefaultRounding(),
-  shadow,
-  description,
-  size = getDefaultSize(),
-  theme = getDefaultTheme(),
-  state,
-  variant = getDefaultVariant(),
-  expanded,
-  disabled = false,
-  customCollapsedIcon,
-  customExpandedIcon,
-  onExpandedChange,
-  defaultExpanded = false,
-  className,
-  classMap,
-  regionAriaLabel,
-  regionAriaLabelledBy,
-  regionAriaDescribedBy,
-  loadingAriaLabel,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "accordion",
-  ...rest
-}) => {
+export const AccordionBase: React.FC<AccordionBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    title,
+    id,
+    children,
+    lazyLoad = false,
+    iconPosition = "right",
+    disableCollapse: preventCollapse = false,
+    loading,
+    asyncContent = false,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    description,
+    size = styleConfig.defaultSize,
+    theme = styleConfig.defaultTheme,
+    state,
+    variant = styleConfig.defaultVariant,
+    expanded,
+    disabled = false,
+    customCollapsedIcon,
+    customExpandedIcon,
+    onExpandedChange,
+    defaultExpanded = false,
+    className,
+    classMap,
+    regionAriaLabel,
+    regionAriaLabelledBy,
+    regionAriaDescribedBy,
+    loadingAriaLabel,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "accordion",
+    ...rest
+  } = props;
   const isControlled = expanded !== undefined;
   const internalId = useId();
 
@@ -159,7 +156,7 @@ export const AccordionBase: React.FC<AccordionBaseProps> = ({
         classMap[size],
         state && classMap[state],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
         disabled && classMap.disabled,
         isExpanded && classMap.expanded,
@@ -176,6 +173,7 @@ export const AccordionBase: React.FC<AccordionBaseProps> = ({
       disabled,
       isExpanded,
       className,
+      styleConfig.defaultShadow,
     ],
   );
 

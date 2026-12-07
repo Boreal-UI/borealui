@@ -324,7 +324,7 @@
       color: ButtonText;
     }
 
-    .select:focus-visible {
+    .select_wrapper:focus-within {
       outline: 2px solid Highlight;
       outline-offset: 3px;
     }

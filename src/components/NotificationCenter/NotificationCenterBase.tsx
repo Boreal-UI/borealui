@@ -4,59 +4,58 @@ import { BaseNotificationCenterProps } from "./NotificationCenter.types";
 import { themeIcons } from "./NotificationCenter.constants";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultRounding,
-  getDefaultShadow,
-} from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const subscribeToHydration = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
-const BaseNotificationCenter: React.FC<BaseNotificationCenterProps> = ({
-  notifications,
-  locale,
-  timeZone,
-  onRemove,
-  onClearAll,
-  fetchNotifications,
-  setNotifications,
-  maxNotifications = 10,
-  clearOldOnOverflow = true,
-  pollInterval = 5000,
-  showClearAll = true,
-  controlRounding = getDefaultRounding(),
-  controlShadow = getDefaultShadow(),
-  notificationRounding = getDefaultRounding(),
-  notificationShadow = getDefaultShadow(),
-  "aria-label": ariaLabel = "Notification center",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  listAriaLabel: listAriaLabel,
-  liveRegionPoliteness = "polite",
-  liveRegionRelevant = "additions text",
-  liveRegionAtomic = false,
-  emptyMessage = "No notifications.",
-  dismissButtonLabelPrefix = "Dismiss notification",
-  clearAllAriaLabel = "Clear all notifications",
-  className,
-  headerClassName,
-  clearAllClassName,
-  bodyClassName,
-  emptyClassName,
-  listClassName,
-  notificationClassName,
-  iconClassName,
-  contentClassName,
-  messageClassName,
-  timestampClassName,
-  closeButtonClassName,
-  Button,
-  IconButton,
-  classMap,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "notification-center",
-}) => {
+const BaseNotificationCenter: React.FC<BaseNotificationCenterProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    notifications,
+    locale,
+    timeZone,
+    onRemove,
+    onClearAll,
+    fetchNotifications,
+    setNotifications,
+    maxNotifications = 10,
+    clearOldOnOverflow = true,
+    pollInterval = 5000,
+    showClearAll = true,
+    controlRounding = styleConfig.defaultRounding,
+    controlShadow = styleConfig.defaultShadow,
+    notificationRounding = styleConfig.defaultRounding,
+    notificationShadow = styleConfig.defaultShadow,
+    "aria-label": ariaLabel = "Notification center",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    listAriaLabel: listAriaLabel,
+    liveRegionPoliteness = "polite",
+    liveRegionRelevant = "additions text",
+    liveRegionAtomic = false,
+    emptyMessage = "No notifications.",
+    dismissButtonLabelPrefix = "Dismiss notification",
+    clearAllAriaLabel = "Clear all notifications",
+    className,
+    headerClassName,
+    clearAllClassName,
+    bodyClassName,
+    emptyClassName,
+    listClassName,
+    notificationClassName,
+    iconClassName,
+    contentClassName,
+    messageClassName,
+    timestampClassName,
+    closeButtonClassName,
+    Button,
+    IconButton,
+    classMap,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "notification-center",
+  } = props;
   const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const prevIds = useRef<Set<string>>(new Set());

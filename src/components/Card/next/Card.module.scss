@@ -1,7 +1,6 @@
 @use "../../../styles/theme" as theme;
 @use "../../../styles/_breakpoints" as bp;
 @use "../../../styles/_mixins" as mixins;
-@use "sass:color";
 @use "sass:map";
 
 @use "../../../styles/_animations";
@@ -787,7 +786,6 @@
     &:focus-visible {
       outline: 2px solid var(--focus-outline-color, var(--primary-color));
       outline-offset: 3px;
-      box-shadow: 0 0 0 4px color.adjust(#000, $lightness: 20%, $alpha: -0.8);
     }
 
     @include bp.down(sm) {
@@ -798,17 +796,6 @@
     }
   }
 
-  .primary,
-  .secondary,
-  .tertiary,
-  .quaternary,
-  .success,
-  .error,
-  .warning {
-    &:focus-within {
-      box-shadow: 0 0 0 3px color.adjust(#000, $lightness: 30%, $alpha: -0.85);
-    }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .card,

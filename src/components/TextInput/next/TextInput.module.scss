@@ -115,7 +115,7 @@
       width: 100%;
     }
 
-    &:focus-within {
+    &:has(> .input:focus) {
       outline: 2px solid var(--focus-outline-color, var(--primary-color));
       outline-offset: 3px;
       border-radius: var(--border-radius-md);
@@ -163,8 +163,7 @@
         background-color: transparent;
       }
 
-      &:focus,
-      &:focus-within {
+      &:focus {
         outline: none;
       }
     }
@@ -387,8 +386,7 @@
       }
     }
 
-    .textInput:focus-visible,
-    .container:focus-within {
+    .textInput:has(> .input:focus) {
       outline: 2px solid Highlight !important;
       outline-offset: 2px !important;
     }

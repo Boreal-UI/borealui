@@ -14,7 +14,25 @@ for (const pkg of ["core", "next", "types"]) {
   }
 }
 const entries = ["core", "next"];
+// Dedicated RSC exports must never pull the client configuration context in.
+const visitedServerModules = new Set();
+function checkServerStyleBoundary(file) {
+  if (visitedServerModules.has(file)) return;
+  visitedServerModules.add(file);
+  const source = fs.readFileSync(file, "utf8");
+  assert.doesNotMatch(source, /BorealStyleProvider|useBorealStyleProps/, `Client style context reached by ${file}`);
+  for (const match of source.matchAll(/(?:from\s*|import\s*)["'](\.[^"']+\.js)["']/g)) {
+    checkServerStyleBoundary(path.resolve(path.dirname(file), match[1]));
+  }
+}
+checkServerStyleBoundary(path.join(root, "packages/next/dist/next/server/index.js"));
 for (const pkg of entries) {
+  for (const subpath of ["", "/styleConfig"]) {
+    const local = `Scoped${imports.length}`;
+    imports.push(`import { BorealStyleProvider as ${local}, useBorealStyleConfig as use${local}, type BorealStyleProviderProps as ${local}Props } from "@boreal-ui/${pkg}${subpath}";`);
+    imports.push(`const props${local}: ${local}Props = { config: { defaultTheme: "secondary" }, children: null }; <${local} {...props${local}} />; void use${local};`);
+    imports.push(`// @ts-expect-error Invalid scoped default\n<${local} config={{ defaultSize: "invalid" }}>Child</${local}>;`);
+  }
   for (const [name, props] of [
     ["SearchInput", 'value="query" onChange={(value, event) => { const next: string = value; void next; if (event.currentTarget instanceof HTMLInputElement) { event.currentTarget.select(); } }}'],
     ["ColorPicker", 'name="chosen-color" defaultValue="#123456" required allowCustom colors={[{ label: "Red", value: "#ff0000" }]}'],
@@ -83,11 +101,16 @@ try {
           export const color = renderToStaticMarkup(React.createElement(ColorPicker, {name:"chosen-color", required:true, allowCustom:true, defaultValue:"#123456", colors:[{label:"Red",value:"#ff0000"}]}));
           export const search = renderToStaticMarkup(React.createElement(SearchInput, {label:"Search", defaultValue:"query"}));
           export const table = renderToStaticMarkup(React.createElement(DataTable, {data:Array.from({length:200},(_,id)=>({id,name:String(id)})), columns:[{key:"name",label:"Name"}], rowKey:row=>row.id, selectableRows:true, selectedRowKeys:[0,1,2,3,4,5,6,7], virtualized:true, virtualRowHeight:48, virtualViewportHeight:192, virtualOverscan:2}));
+          import {BorealStyleProvider} from "./packages/${pkg}/dist/${pkg}/styleConfig.js";
+          import ScopedButton from "./packages/${pkg}/dist/${pkg}/Button.js";
+          export const scoped = renderToStaticMarkup(React.createElement(BorealStyleProvider, {config:{defaultTheme:"secondary", defaultSize:"large"}}, React.createElement(ScopedButton, null, "Scoped button")));
           export const palette = renderToStaticMarkup(React.createElement(CommandPalette, {open:true, commands:[], onClose:()=>{}}));`, resolveDir: root },
         bundle: true, platform: "node", format: "cjs", outfile: runtime,
         external: ["react", "react-dom", "react-dom/server"], loader: { ".css": "empty" },
       });
       const html = require(runtime);
+      assert.match(html.scoped, /class="[^"]*secondary/);
+      assert.match(html.scoped, /class="[^"]*large/);
       assert.match(html.range, /<input[^>]*aria-labelledby="trip-start-label"/);
       assert.match(html.range, /<input[^>]*aria-labelledby="trip-end-label"/);
       assert.match(html.range, /aria-labelledby="trip-start-action trip-start-label"/);

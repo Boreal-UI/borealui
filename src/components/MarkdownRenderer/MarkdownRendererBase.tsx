@@ -6,10 +6,7 @@ import { BaseMarkdownRendererProps } from "./MarkdownRenderer.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
 import { mergeSafeRel } from "../../utils/navigationSecurity";
-import {
-  getDefaultRounding,
-  getDefaultShadow,
-} from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const escapeHtml = (s: string) =>
   s
@@ -269,23 +266,25 @@ const htmlToReactNodes = (
   );
 };
 
-const BaseMarkdownRenderer: React.FC<BaseMarkdownRendererProps> = ({
-  content,
-  className,
-  language = "en",
-  rounding = getDefaultRounding(),
-  shadow = getDefaultShadow(),
-  role = "region",
-  tabIndex,
-  allowHtml = false,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "markdown-renderer",
-  classMap,
-  sanitizeHtml,
-}) => {
+const BaseMarkdownRenderer: React.FC<BaseMarkdownRendererProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    content,
+    className,
+    language = "en",
+    rounding = styleConfig.defaultRounding,
+    shadow = styleConfig.defaultShadow,
+    role = "region",
+    tabIndex,
+    allowHtml = false,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "markdown-renderer",
+    classMap,
+    sanitizeHtml,
+  } = props;
   const renderer = useMemo(() => {
     const r = new marked.Renderer();
 

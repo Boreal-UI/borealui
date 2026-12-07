@@ -12,12 +12,8 @@ import { combineClassNames } from "../../utils/classNames";
 import { composeEventHandlers } from "../../utils/eventHandlers";
 import { capitalize } from "../../utils/capitalize";
 import { ChevronDownIcon } from "../../Icons";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 type LogicalTreeNode = {
   node: TreeViewNode;
@@ -52,7 +48,11 @@ const flattenVisibleNodes = (
 
 const TreeViewBase = forwardRef<HTMLDivElement, TreeViewBaseProps>(
   (
-    {
+    props,
+    ref,
+  ) => {
+    const styleConfig = useBorealStyleConfig();
+    const {
       items = [],
       children,
       selectedId,
@@ -64,10 +64,10 @@ const TreeViewBase = forwardRef<HTMLDivElement, TreeViewBaseProps>(
       label = "Tree",
       disabled = false,
       loading = false,
-      theme = getDefaultTheme(),
+      theme = styleConfig.defaultTheme,
       state,
-      variant = getDefaultVariant(),
-      rounding = getDefaultRounding(),
+      variant = styleConfig.defaultVariant,
+      rounding = styleConfig.defaultRounding,
       shadow,
       classMap,
       className,
@@ -78,9 +78,7 @@ const TreeViewBase = forwardRef<HTMLDivElement, TreeViewBaseProps>(
       "data-testid": dataTestId,
       testId = dataTestId ?? "tree-view",
       ...rest
-    },
-    ref,
-  ) => {
+    } = props;
     const [internalSelectedId, setInternalSelectedId] =
       useState(defaultSelectedId);
     const [internalExpandedIds, setInternalExpandedIds] =
@@ -253,7 +251,7 @@ const TreeViewBase = forwardRef<HTMLDivElement, TreeViewBaseProps>(
       (variant === "glass" || variant === "glassOutline") && classMap.glass,
       disabled && classMap.disabled,
       loading && classMap.loading,
-      getShadowClassName(classMap, theme, shadow),
+      getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
       rounding && classMap[`round${capitalize(rounding)}`],
       className,
     );

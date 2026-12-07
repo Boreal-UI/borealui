@@ -4,6 +4,7 @@ import "./Timeline.scss";
 import TimelineBase from "../TimelineBase";
 import Skeleton from "../../Skeleton/core/Skeleton";
 import { TimelineProps } from "../Timeline.types";
+import { useBorealStyleProps } from "../../../config/useBorealStyleProps";
 
 const classes = {
   timeline: "timeline",
@@ -46,7 +47,12 @@ const classes = {
 const Timeline: React.FC<TimelineProps> = (props) => {
   return (
     <TimelineBase
-      {...props}
+      {...useBorealStyleProps(props, {
+        "theme": "defaultTheme",
+        "variant": "defaultVariant",
+        "rounding": "defaultRounding",
+        "shadow": "defaultShadow"
+      })}
       classMap={expandClassMap(classes)}
       SkeletonComponent={Skeleton}
     />

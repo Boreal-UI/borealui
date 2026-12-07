@@ -1,29 +1,28 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { capitalize } from "../../utils/capitalize";
 import { combineClassNames } from "../../utils/classNames";
-import {
-  getDefaultRounding,
-  getDefaultShadow,
-} from "../../config/boreal-style-config";
 import { ScrollToTopBaseProps } from "./ScrollToTop.types";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const ScrollToTopBase: React.FC<ScrollToTopBaseProps> = ({
-  classMap,
-  rounding = getDefaultRounding(),
-  shadow = getDefaultShadow(),
-  IconComponent,
-  offset = 300,
-  className,
-  "aria-label": ariaLabel = "Scroll to top",
-  "aria-describedby": ariaDescribedBy,
-  "aria-labelledby": ariaLabelledBy,
-  title,
-  role,
-  wrapperAriaLabel,
-  id,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "scroll",
-}) => {
+const ScrollToTopBase: React.FC<ScrollToTopBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    classMap,
+    rounding = styleConfig.defaultRounding,
+    shadow = styleConfig.defaultShadow,
+    IconComponent,
+    offset = 300,
+    className,
+    "aria-label": ariaLabel = "Scroll to top",
+    "aria-describedby": ariaDescribedBy,
+    "aria-labelledby": ariaLabelledBy,
+    title,
+    role,
+    wrapperAriaLabel,
+    id,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "scroll",
+  } = props;
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {

@@ -10,45 +10,42 @@ import { TagInputBaseProps } from "./TagInput.types";
 import { CloseIcon } from "../../Icons";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultSize,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 const EMPTY_TAGS: string[] = [];
 
-const TagInputBase: React.FC<TagInputBaseProps> = ({
-  tags = EMPTY_TAGS,
-  "aria-label": ariaLabel = "Tag Input",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  "aria-description":
-    ariaDescription = "Type a tag and press Enter or comma to add. Use arrow keys to navigate suggestions; Enter to select; Escape to close. Backspace removes the last tag when the field is empty.",
-  inputAriaLabel = "Add new tag",
-  inputAriaLabelledBy,
-  inputAriaDescribedBy,
-  suggestionsAriaLabel = "Tag suggestions",
-  removeTagButtonLabel = "Remove tag",
-  onChange,
-  fetchSuggestions,
-  debounceMs = 300,
-  placeholder = "Add a tag...",
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  state,
-  size = getDefaultSize(),
-  rounding = getDefaultRounding(),
-  shadow,
-  idBase,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "tag-input",
-  classMap,
-  IconButton,
-  TextInput,
-}) => {
+const TagInputBase: React.FC<TagInputBaseProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    tags = EMPTY_TAGS,
+    "aria-label": ariaLabel = "Tag Input",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    "aria-description":
+      ariaDescription = "Type a tag and press Enter or comma to add. Use arrow keys to navigate suggestions; Enter to select; Escape to close. Backspace removes the last tag when the field is empty.",
+    inputAriaLabel = "Add new tag",
+    inputAriaLabelledBy,
+    inputAriaDescribedBy,
+    suggestionsAriaLabel = "Tag suggestions",
+    removeTagButtonLabel = "Remove tag",
+    onChange,
+    fetchSuggestions,
+    debounceMs = 300,
+    placeholder = "Add a tag...",
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    state,
+    size = styleConfig.defaultSize,
+    rounding = styleConfig.defaultRounding,
+    shadow,
+    idBase,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "tag-input",
+    classMap,
+    IconButton,
+    TextInput,
+  } = props;
   const uid = useId();
   const baseId = idBase ?? `tag-input-${uid}`;
 
@@ -224,10 +221,10 @@ const TagInputBase: React.FC<TagInputBaseProps> = ({
     () =>
       combineClassNames(
         classMap.tag,
-        getShadowClassName(classMap, theme, shadow),
+        getShadowClassName(classMap, theme, shadow, styleConfig.defaultShadow),
         rounding && classMap[`round${capitalize(rounding)}`],
       ),
-    [classMap, theme, shadow, rounding],
+    [classMap, theme, shadow, rounding, styleConfig.defaultShadow],
   );
 
   const handleSuggestionClick = (suggestion: string): void => {

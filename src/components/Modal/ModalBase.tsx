@@ -4,42 +4,41 @@ import { CloseIcon } from "../../Icons";
 import { BaseModalProps } from "./Modal.types";
 import { combineClassNames } from "../../utils/classNames";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultRounding,
-  getDefaultShadow,
-} from "../../config/boreal-style-config";
 import { useModalLayer } from "../../hooks/useModalLayer";
 import { usePortalHost } from "../../hooks/usePortalHost";
 import { getFocusableElements } from "../../utils/modalLayerManager";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
-const BaseModal: React.FC<BaseModalProps> = ({
-  className,
-  overlayClassName,
-  headerClassName,
-  headerContentClassName,
-  titleClassName,
-  closeButtonClassName,
-  bodyClassName,
-  footerClassName,
-  children,
-  padding = "default",
-  title = "Modal Dialog",
-  header,
-  footer,
-  rounding = getDefaultRounding(),
-  shadow = getDefaultShadow(),
-  open,
-  onClose,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  closeButtonAriaLabel = "Close modal",
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "modal",
-  IconButton,
-  classMap,
-  portalId = "widget-portal",
-}) => {
+const BaseModal: React.FC<BaseModalProps> = (props) => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    className,
+    overlayClassName,
+    headerClassName,
+    headerContentClassName,
+    titleClassName,
+    closeButtonClassName,
+    bodyClassName,
+    footerClassName,
+    children,
+    padding = "default",
+    title = "Modal Dialog",
+    header,
+    footer,
+    rounding = styleConfig.defaultRounding,
+    shadow = styleConfig.defaultShadow,
+    open,
+    onClose,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    closeButtonAriaLabel = "Close modal",
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "modal",
+    IconButton,
+    classMap,
+    portalId = "widget-portal",
+  } = props;
   const [isVisible, setIsVisible] = useState(false);
   const [isRendered, setIsRendered] = useState(false);
 

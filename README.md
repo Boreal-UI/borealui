@@ -1,10 +1,22 @@
-# Boreal UI
+# Boreal UI — React and Next.js Component Library
 
-Boreal UI is a customizable, accessible React and Next.js component library with SCSS-powered theming, TypeScript types, generated prop metadata, and parallel `core` and `next` package outputs.
+Boreal UI is an accessible, customizable React and Next.js UI component library built with TypeScript. Build forms, dashboards, and application layouts with reusable components, SCSS-powered themes, CSS variables, and dedicated React and Next.js packages.
 
-Use it when you want production-ready UI primitives that can be themed globally, customized per component, tested predictably, and imported in either standard React apps or Next.js app-router projects.
+Choose `@boreal-ui/core` for React or `@boreal-ui/next` for Next.js App Router projects. Both share a typed component API and theme system, with global SCSS for React, SCSS Modules for Next.js, and dedicated server component entry points for static Next.js UI.
 
-[View the Boreal UI docs](https://www.borealui.ca)
+[Documentation](https://www.borealui.ca) · [Public GitHub repository](https://github.com/Boreal-UI/borealui) · [React package on npm](https://www.npmjs.com/package/@boreal-ui/core) · [Next.js package on npm](https://www.npmjs.com/package/@boreal-ui/next) · [Report an issue](https://github.com/Boreal-UI/borealui/issues)
+
+## Quick Navigation
+
+- [Install Boreal UI](#installation)
+- [Set up with the CLI](#cli-setup)
+- [React and Next.js setup examples](#setup)
+- [Browse UI components](#components)
+- [Customize themes and color schemes](#theme-provider-and-color-schemes)
+- [Style components with CSS](#css-customization)
+- [Accessibility and testing](#accessibility-and-testing)
+- [React and Next.js compatibility](./docs/compatibility.md)
+- [Next.js Server Components guide](./docs/server-components.md)
 
 ## Highlights
 
@@ -19,10 +31,15 @@ Use it when you want production-ready UI primitives that can be themed globally,
 
 ## Installation
 
-Choose the runtime package for your framework:
+Install the runtime package for your framework. For React:
 
 ```bash
 npm install @boreal-ui/core
+```
+
+For Next.js:
+
+```bash
 npm install @boreal-ui/next
 ```
 
@@ -65,6 +82,8 @@ See [CLI guide](./docs/cli.md) for all commands, options, prompts, and generated
 For timer lifecycles, completion-based polling, repeated component instances, and rendering guidance, see [Performance and Async Behavior](./docs/performance-and-async-behavior.md).
 
 ## Setup
+
+For subtree-specific defaults, see [Scoped style configuration](./docs/scoped-style-configuration.md).
 
 Import the global stylesheet once near the top of your application.
 

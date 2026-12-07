@@ -61,7 +61,8 @@
     }
   }
 
-  .inputField.formError {
+  // Composed fields own their error styling; only style bare controls here.
+  .inputField.formError > :is(input, select, textarea) {
     border: 1px solid var(--error-color);
   }
 
@@ -184,7 +185,7 @@
       color: CanvasText;
     }
 
-    .inputField.formError {
+    .inputField.formError > :is(input, select, textarea) {
       border-color: Highlight !important;
     }
   }

@@ -19,12 +19,7 @@ import { composeEventHandlers } from "../../utils/eventHandlers";
 import { mergeSafeRel, sanitizeNavigationHref } from "../../utils/navigationSecurity";
 import MenuIcon from "../../Icons/MenuIcon";
 import { capitalize } from "../../utils/capitalize";
-import {
-  getDefaultVariant,
-  getDefaultRounding,
-  getShadowClassName,
-  getDefaultTheme,
-} from "../../config/boreal-style-config";
+import { getShadowClassName } from "../../config/boreal-style-config";
 import {
   getMenuItemPath as getItemPath,
   getParentMenuPath as getParentPath,
@@ -42,6 +37,7 @@ import {
   readFloatingPanelViewport,
   resolveNestedPanelLayout,
 } from "../../utils/floatingPanelGeometry";
+import { useBorealStyleConfig } from "../../config/BorealStyleProvider";
 
 type PanelPlacement = "left" | "right";
 type PanelStyle = React.CSSProperties & Record<string, string>;
@@ -55,39 +51,41 @@ type PanelLayout = {
 const hasSubmenuItems = (item: DropdownItem) =>
   Array.isArray(item.items) && item.items.length > 0;
 
-const BaseDropdown: React.FC<BaseDropdownProps> = ({
-  triggerIcon,
-  items,
-  align = "end",
-  className,
-  menuClassName,
-  "aria-label": ariaLabel = "Dropdown menu",
-  "aria-labelledby": ariaLabelledBy,
-  "aria-describedby": ariaDescribedBy,
-  menuAriaLabel,
-  menuAriaLabelledBy,
-  menuAriaDescribedBy,
-  menuId: menuIdProp,
-  triggerId,
-  focusFirstItemOnOpen = true,
-  closeOnSelect = true,
-  theme = getDefaultTheme(),
-  variant = getDefaultVariant(),
-  toggleRounding = getDefaultRounding(),
-  menuRounding = getDefaultRounding(),
-  toggleShadow,
-  menuShadow,
-  state,
-  title,
-  triggerProps,
-  menuProps,
-  "data-testid": dataTestId,
-  testId = dataTestId ?? "dropdown",
-  IconButton,
-  classMap,
-  onKeyDown,
-  ...rest
-}: BaseDropdownProps): JSX.Element => {
+const BaseDropdown: React.FC<BaseDropdownProps> = (props: BaseDropdownProps): JSX.Element => {
+  const styleConfig = useBorealStyleConfig();
+  const {
+    triggerIcon,
+    items,
+    align = "end",
+    className,
+    menuClassName,
+    "aria-label": ariaLabel = "Dropdown menu",
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    menuAriaLabel,
+    menuAriaLabelledBy,
+    menuAriaDescribedBy,
+    menuId: menuIdProp,
+    triggerId,
+    focusFirstItemOnOpen = true,
+    closeOnSelect = true,
+    theme = styleConfig.defaultTheme,
+    variant = styleConfig.defaultVariant,
+    toggleRounding = styleConfig.defaultRounding,
+    menuRounding = styleConfig.defaultRounding,
+    toggleShadow,
+    menuShadow,
+    state,
+    title,
+    triggerProps,
+    menuProps,
+    "data-testid": dataTestId,
+    testId = dataTestId ?? "dropdown",
+    IconButton,
+    classMap,
+    onKeyDown,
+    ...rest
+  } = props;
   const [open, setOpen] = useState(false);
   const [openSubmenuPath, setOpenSubmenuPath] = useState<string | null>(null);
   const [panelLayouts, setPanelLayouts] = useState<Record<string, PanelLayout>>(
@@ -432,7 +430,7 @@ const BaseDropdown: React.FC<BaseDropdownProps> = ({
         classMap[theme],
         state && classMap[state],
         (variant === "glass" || variant === "glassOutline") && classMap.glass,
-        getShadowClassName(classMap, theme, menuShadow),
+        getShadowClassName(classMap, theme, menuShadow, styleConfig.defaultShadow),
         menuRounding && classMap[`round${capitalize(menuRounding)}`],
         menuClassName,
         menuProps?.className,
@@ -447,6 +445,7 @@ const BaseDropdown: React.FC<BaseDropdownProps> = ({
       menuRounding,
       menuClassName,
       menuProps?.className,
+      styleConfig.defaultShadow,
     ],
   );
 
@@ -469,7 +468,7 @@ const BaseDropdown: React.FC<BaseDropdownProps> = ({
       classMap[theme],
       state && classMap[state],
       (variant === "glass" || variant === "glassOutline") && classMap.glass,
-      getShadowClassName(classMap, theme, menuShadow),
+      getShadowClassName(classMap, theme, menuShadow, styleConfig.defaultShadow),
       menuRounding && classMap[`round${capitalize(menuRounding)}`],
     );
 

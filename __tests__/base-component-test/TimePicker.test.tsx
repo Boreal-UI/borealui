@@ -20,7 +20,7 @@ const classMap = {
   button: "button",
   description: "helperText",
   helperText: "helperText",
-  errorText: "error",
+  errorText: "errorText",
   loader: "loader",
   srOnly: "srOnly",
   fullWidth: "fullWidth",
@@ -135,6 +135,8 @@ describe("TimePickerBase", () => {
       "Business hours only",
     );
     expect(errorMessage).toHaveTextContent("Choose a valid time");
+    expect(errorMessage).toHaveClass("errorText");
+    expect(errorMessage).not.toHaveClass("error");
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input).toHaveAttribute(
       "aria-errormessage",
