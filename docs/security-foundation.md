@@ -39,7 +39,7 @@ Repository administrators must configure these controls after the workflows land
 3. In **Settings → Advanced Security**, enable the dependency graph, Dependabot alerts, Dependabot security updates, secret scanning, push protection, CodeQL/code scanning, and private vulnerability reporting.
 4. In **Settings → Actions → General**, set workflow permissions to read-only by default and allow GitHub Actions to create/approve pull requests only if the maintenance workflow needs it.
 5. Create an `npm` environment. Restrict deployments to protected tags matching `v*`, add required reviewers if a second maintainer is available, and prevent environment-admin bypass where practical.
-6. For each `@boreal-ui/*` package on npm, configure the trusted publisher as repository `DaveC6662/borealui`, workflow `release.yml`, environment `npm`. After a successful OIDC release, revoke legacy automation tokens.
+6. For each `@boreal-ui/*` package on npm, configure the trusted publisher as repository `Boreal-UI/borealui`, workflow `release.yml`, environment `npm`. After a successful OIDC release, revoke legacy automation tokens.
 7. Require signed annotated release tags. Create them with `git tag -s vX.Y.Z -m "Boreal UI vX.Y.Z"`, push the tag, then publish the matching GitHub release. Enable immutable releases in GitHub if available for the repository.
 8. Apply the organization ownership, two-administrator, secure MFA, team-role, and audit-review controls in the [Access Control Standard](./access-control.md).
 
@@ -63,5 +63,5 @@ npm audit signatures
 Release artifacts also include `SHA256SUMS`. GitHub attestations can be checked with:
 
 ```bash
-gh attestation verify package.tgz --repo DaveC6662/borealui
+gh attestation verify package.tgz --repo Boreal-UI/borealui
 ```

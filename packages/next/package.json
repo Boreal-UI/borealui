@@ -17,11 +17,11 @@
   ],
   "homepage": "https://www.borealui.ca",
   "bugs": {
-    "url": "https://github.com/DaveC6662/borealui/issues"
+    "url": "https://github.com/Boreal-UI/borealui/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DaveC6662/borealui.git",
+    "url": "git+https://github.com/Boreal-UI/borealui.git",
     "directory": "packages/next"
   },
   "author": "Davin Chiupka",

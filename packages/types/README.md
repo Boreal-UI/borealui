@@ -30,7 +30,7 @@ setBorealStyleConfig({ defaultColorSchemeName: appScheme.name });
 For Next.js, import the runtime functions from `@boreal-ui/next`.
 
 Published peer and type-verification boundaries are documented in the
-[compatibility matrix](https://github.com/DaveC6662/borealui/blob/main/docs/compatibility.md).
+[compatibility matrix](https://github.com/Boreal-UI/borealui/blob/main/docs/compatibility.md).
 
 Generated documentation metadata and its declarations are published separately
 in `@boreal-ui/docs`.

@@ -50,7 +50,7 @@ const columnSections: FooterProps["sections"] = [
       { label: "Changelog", href: "/changelog" },
       {
         label: "GitHub",
-        href: "https://github.com/DaveC6662/borealui",
+        href: "https://github.com/Boreal-UI/borealui",
         target: "_blank",
         rel: "noreferrer",
       },
@@ -69,7 +69,7 @@ const columnSections: FooterProps["sections"] = [
 const columnSocialLinks: FooterProps["socialLinks"] = [
   {
     icon: FaGithub,
-    href: "https://github.com/DaveC6662/borealui",
+    href: "https://github.com/Boreal-UI/borealui",
     title: "GitHub",
   },
   {
